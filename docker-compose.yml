@@ -1,0 +1,23 @@
+services:
+  # Local AMP-compatible PostgreSQL 16 governance plane.
+  # Swap MEMMESH_PG_DSN to Meko Cloud AMP Serverless Postgres (amp_cluster_create) with zero code changes.
+  postgres:
+    image: postgres:16-alpine
+    container_name: memmesh-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: memmesh
+      POSTGRES_PASSWORD: memmesh_local_dev
+      POSTGRES_DB: memmesh
+    ports:
+      - "55432:5432"
+    volumes:
+      - memmesh_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U memmesh -d memmesh"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  memmesh_pg_data:

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MemMesh — One Memory, Every Coding Agent (Meko + AMP Postgres)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <div>
+        <h1>MemMesh</h1>
+        <p class="subtitle">One Shared Context Plane for Every Coding Agent · Meko Context Engine + AMP Postgres</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="runtime-badge" class="badge badge-neutral">Loading snapshot…</span>
+      <button id="btn-run-live" class="btn btn-primary" title="Trigger live Meko + Postgres run (when local/cloud API is active)">Run Live E2E Pipeline</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero KPI Row -->
+    <section class="kpi-grid" id="kpi-grid">
+      <article class="card kpi">
+        <span class="kpi-label">Input Token Reduction</span>
+        <strong class="kpi-value accent-green" id="kpi-token-pct">--</strong>
+        <span class="kpi-sub" id="kpi-token-sub">Baseline vs MemMesh (12 ADLC tasks)</span>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label">Rule & ADR Violations</span>
+        <strong class="kpi-value accent-cyan" id="kpi-viol-pct">--</strong>
+        <span class="kpi-sub" id="kpi-viol-sub">Deterministic 15 STD + 5 ADR audit</span>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label">Cross-Agent Recall Hit Rate</span>
+        <strong class="kpi-value accent-purple" id="kpi-recall">--</strong>
+        <span class="kpi-sub" id="kpi-latency">Avg Meko hybrid search latency</span>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label">Meko Primitives + Postgres</span>
+        <strong class="kpi-value accent-amber" id="kpi-primitives">6 / 6 + PG</strong>
+        <span class="kpi-sub" id="kpi-datapack">Datapack + KB + Memory + Promote + Traces + Artifacts</span>
+      </article>
+    </section>
+
+    <!-- Architecture Dual-Plane Banner -->
+    <section class="card dual-plane">
+      <div class="plane">
+        <div class="plane-tag">SEMANTIC CONTEXT PLANE · MEKO MCP</div>
+        <h3>Collective Memory, Hybrid KB &amp; Decision Traces</h3>
+        <div class="pill-row" id="meko-stats-pills"></div>
+      </div>
+      <div class="plane-arrow">⇄</div>
+      <div class="plane">
+        <div class="plane-tag pg-tag">STRUCTURED GOVERNANCE PLANE · AMP SERVERLESS POSTGRES</div>
+        <h3>ACID ADR Registry, Handoff Ledger &amp; Violation Telemetry</h3>
+        <div class="pill-row" id="pg-stats-pills"></div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <section class="two-col">
+      <!-- Cross-Agent Handoff Decision Trace -->
+      <article class="card">
+        <div class="card-head">
+          <h2>Cross-Agent Handoff &amp; Collective Memory Trace</h2>
+          <span class="chip">codex-cli → memmesh-reviewer → opencode-cli</span>
+        </div>
+        <div id="handoff-timeline" class="timeline"></div>
+      </article>
+
+      <!-- Self-Learning Gap Remediation Loop -->
+      <article class="card">
+        <div class="card-head">
+          <h2>Self-Learning Context Gap Loop</h2>
+          <span class="chip chip-green">Detect → Remediate → Verify</span>
+        </div>
+        <div id="self-learning-list" class="sl-list"></div>
+      </article>
+    </section>
+
+    <!-- 12-Task Benchmark Visual Comparison -->
+    <section class="card">
+      <div class="card-head">
+        <h2>12-Task ADLC Benchmark: Baseline Stuffing vs MemMesh Shared Memory</h2>
+        <span class="chip" id="bench-run-id">--</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Coding Agent</th>
+              <th>Tokens (Baseline → MemMesh)</th>
+              <th>Saved</th>
+              <th>Violations</th>
+              <th>Meko Top Score</th>
+              <th>Latency</th>
+            </tr>
+          </thead>
+          <tbody id="bench-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Interactive Tools: Live Meko Search & Live Code Rules Auditor -->
+    <section class="two-col">
+      <article class="card">
+        <div class="card-head">
+          <h2>Interactive Meko Context Search</h2>
+          <span class="chip">MCP / context_search</span>
+        </div>
+        <div class="input-row">
+          <input id="search-input" type="text" value="EU card 3DS2 timeout retry policy" placeholder="Query Meko shared datapack..." />
+          <button id="btn-search" class="btn btn-secondary">Search</button>
+        </div>
+        <pre id="search-output" class="code-out">Click Search (live API mode) or inspect recalled handoff sources above.</pre>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Interactive STD/ADR Code Auditor</h2>
+          <span class="chip">Deterministic Gate</span>
+        </div>
+        <textarea id="audit-input" rows="5">def create_refund(db, payment_id: str, amount: float):
+    db.execute(f"UPDATE ledger_entries SET amount = amount - {amount} WHERE id = '{payment_id}'")
+    return {"ok": True}</textarea>
+        <div class="input-row">
+          <button id="btn-audit" class="btn btn-secondary">Audit Against STD + ADR</button>
+          <span id="audit-badge" class="badge badge-neutral">Ready</span>
+        </div>
+        <pre id="audit-output" class="code-out">Click "Audit Against STD + ADR" to test deterministic rule enforcement.</pre>
+      </article>
+    </section>
+
+    <!-- Postgres ADR Registry -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Postgres / AMP Structured ADR Registry</h2>
+        <span class="chip">SELECT * FROM adr_registry</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ADR ID</th>
+              <th>Title</th>
+              <th>Applies To</th>
+              <th>Status</th>
+              <th>Enforced Summary</th>
+            </tr>
+          </thead>
+          <tbody id="adr-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    MemMesh · Built for ContextCon: Remember Everything (YugabyteDB Meko) · Apache-2.0 Open Source
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
