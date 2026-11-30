@@ -136,13 +136,5 @@ def api_run_demo() -> dict[str, Any]:
         }
 
 
-@app.get("/")
-def index() -> FileResponse:
-    index_file = WEB_DIR / "index.html"
-    if not index_file.is_file():
-        raise HTTPException(status_code=404, detail="web/index.html not built yet")
-    return FileResponse(index_file)
-
-
 if WEB_DIR.is_dir():
-    app.mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static")
+    app.mount("/", StaticFiles(directory=str(WEB_DIR), html=True), name="web")

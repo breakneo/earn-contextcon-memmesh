@@ -72,3 +72,8 @@ def test_fastapi_endpoints() -> None:
     )
     assert r_audit.status_code == 200
     assert r_audit.json()["violation_count"] == 2
+
+    # 回归断言：确保静态 CSS/JS 在本地 FastAPI 根路径下均返回 200
+    assert client.get("/").status_code == 200
+    assert client.get("/styles.css").status_code == 200
+    assert client.get("/app.js").status_code == 200
