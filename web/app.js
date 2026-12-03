@@ -72,19 +72,22 @@ function renderAll(data) {
 
   // Dual-plane pills
   const mekoPills = [
+    data.meko_cloud ? "Meko Cloud Linked ✓" : "Local Meko",
     `Memories: ${dp.memory_count ?? "--"}`,
     `Collective Promoted: ${dp.collective_memory_count ?? "--"}`,
     `KB Chunks: ${dp.knowledge_chunk_count ?? "--"}`,
-    `Conversations: ${dp.conversation_count ?? "--"}`,
-    `Meko Saved: ${data.datapack_metrics?.context_efficiency?.saved_pct ?? "--"}%`,
+    `Token Reduction: -${s.token_reduction_pct ?? "--"}%`,
   ];
   document.getElementById("meko-stats-pills").innerHTML = mekoPills.map((p) => `<span class="pill">${escapeHtml(p)}</span>`).join("");
 
+  const ampCluster = Array.isArray(data.amp_clusters) && data.amp_clusters.length ? data.amp_clusters[0] : null;
   const pgPills = [
+    ampCluster
+      ? `AMP Cluster: ${ampCluster.name} (PG ${ampCluster.default_branch?.pg_version ?? 18} · 0.5 vCPU)`
+      : "Postgres 16 (AMP Compat)",
     `ADRs Registered: ${(ledger.adrs || []).length}`,
     `Cross-Agent Handoffs: ${(ledger.handoffs || []).length}`,
     `Benchmark Rows: ${(ledger.benchmark_rows || []).length}`,
-    `Violations Logged: ${(ledger.violations || []).length}`,
     `Self-Learning Events: ${(ledger.self_learning || []).length}`,
   ];
   document.getElementById("pg-stats-pills").innerHTML = pgPills.map((p) => `<span class="pill">${escapeHtml(p)}</span>`).join("");

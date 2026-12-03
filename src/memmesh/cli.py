@@ -123,9 +123,22 @@ def run_all(
         if export_web_snapshot:
             dp_desc = meko.describe_datapack(seed.datapack_id, seed.bootstrap_conversation_id)
             dp_metrics = meko.datapack_metrics(seed.datapack_id, seed.bootstrap_conversation_id)
+            amp_budget = meko.amp_core_budget(seed.bootstrap_conversation_id)
+            amp_clusters: Any = []
+            if "amp_cluster_list" in set(meko.list_tools()):
+                try:
+                    amp_clusters = meko.call_tool(
+                        "amp_cluster_list",
+                        {"conversation_id": seed.bootstrap_conversation_id, "datapack_id": seed.datapack_id},
+                    ).data
+                except Exception:
+                    amp_clusters = []
             snapshot = {
                 "generated_at": datetime.now(timezone.utc).isoformat(),
                 "mode": cfg.pg_mode,
+                "meko_cloud": True if "amp_cluster_create" in set(meko.list_tools()) else False,
+                "amp_core_budget": amp_budget,
+                "amp_clusters": amp_clusters,
                 "datapack": dp_desc,
                 "datapack_metrics": dp_metrics,
                 "handoff": handoff,

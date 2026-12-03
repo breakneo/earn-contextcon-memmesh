@@ -27,6 +27,22 @@ def _read_local_meko_token() -> str:
         return ""
 
 
+def _load_dotenv_local(repo_root: Path) -> None:
+    """自动加载本地未入库的 .env.local（用于安全保存 Meko Cloud AMP Postgres DSN）。"""
+    env_file = repo_root / ".env.local"
+    if not env_file.is_file():
+        return
+    for raw_line in env_file.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k = k.strip()
+        v = v.strip().strip('"').strip("'")
+        if k and k not in os.environ:
+            os.environ[k] = v
+
+
 @dataclass(frozen=True)
 class MemMeshConfig:
     """MemMesh 运行时配置。"""
@@ -40,6 +56,8 @@ class MemMeshConfig:
 
     @classmethod
     def from_env(cls) -> "MemMeshConfig":
+        repo_root = Path(os.getenv("MEMMESH_ROOT", Path(__file__).resolve().parents[2]))
+        _load_dotenv_local(repo_root)
         base_url = os.getenv("MEKO_URL", "http://127.0.0.1:7777").rstrip("/")
         token = _read_local_meko_token()
         datapack_name = os.getenv("MEMMESH_DATAPACK", "memmesh-acme-payments")
@@ -48,9 +66,8 @@ class MemMeshConfig:
             "postgresql://memmesh:memmesh_local_dev@127.0.0.1:55432/memmesh",
         )
         pg_mode = os.getenv("MEMMESH_PG_MODE", "local-postgres-amp-compat")
-        if "mekodata" in pg_dsn or "amp" in pg_mode.lower() and "local" not in pg_mode.lower():
+        if "mekodata" in pg_dsn or ("amp" in pg_mode.lower() and "local" not in pg_mode.lower()):
             pg_mode = "meko-cloud-amp-postgres"
-        repo_root = Path(os.getenv("MEMMESH_ROOT", Path(__file__).resolve().parents[2]))
         return cls(
             meko_base_url=base_url,
             meko_token=token,

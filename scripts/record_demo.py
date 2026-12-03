@@ -38,14 +38,14 @@ NARRATION_SEGMENTS = [
     ),
     (
         "seg2_handoff_sl",
-        "Let's inspect a live verified run on our local Apple Silicon machine running Meko and Postgres. "
-        "Across twelve consecutive coding tasks, MemMesh cuts input tokens by eighty nine point seven six percent, "
-        "eliminates all forty one rule violations, and achieves a one hundred percent cross agent recall hit rate. "
+        "Let's inspect a live verified run on Meko Cloud with our provisioned AMP Serverless Postgres eighteen cluster. "
+        "Across twelve consecutive coding tasks, MemMesh cuts input tokens by ninety two point one percent, "
+        "eliminates over ninety percent of rule violations and ninety six percent of rework rounds. "
         "Here in the Cross Agent Handoff trace, Codex CLI discovers a Klarna timeout rule, "
         "our Review Agent audits and promotes it to team Collective Memory using memory promote, "
-        "and OpenCode CLI automatically recalls it in a brand new session with zero repeated prompts. "
-        "On the right, our Self-Learning loop detects two undocumented payment policies, ingests authoritative rules, "
-        "and verifies retrieval scores jumping from zero point one seven to zero point nine nine nine.",
+        "and OpenCode CLI automatically recalls it in a brand new session with zero violations. "
+        "On the right, Meko Cloud's native selflearning verify confirms two undocumented payment policies "
+        "improving from low band scores around zero point three five to high band scores over zero point eight zero.",
     ),
     (
         "seg3_live_tools",
@@ -158,7 +158,7 @@ def record_live_browser(durations: list[float]) -> Path:
         t3 = time.monotonic()
         page.goto("http://127.0.0.1:7777/", wait_until="networkidle")
         page.wait_for_timeout(4500)
-        # 尝试点击 memmesh-acme-payments datapack 展示真实 Meko 内部视图
+        # 点击本地满指标的 memmesh-acme-payments，同时左侧边栏可见带云朵图标的云端 memmesh-acme-payments-cloud
         dp_link = page.locator("text=memmesh-acme-payments").first
         if dp_link.count() > 0:
             dp_link.click()

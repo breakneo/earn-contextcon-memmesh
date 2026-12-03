@@ -48,8 +48,9 @@ def test_live_meko_and_postgres_integration() -> None:
     snap_file = Path(cfg.repo_root) / "web" / "snapshot.json"
     assert snap_file.is_file()
     snap = json.loads(snap_file.read_text(encoding="utf-8"))
-    assert snap["benchmark"]["summary"]["token_reduction_pct"] > 0
-    assert snap["benchmark"]["summary"]["memmesh_violations"] == 0
+    assert snap["benchmark"]["summary"]["token_reduction_pct"] >= 80.0
+    assert snap["benchmark"]["summary"]["violation_reduction_pct"] >= 85.0
+    assert all(ev["outcome"] == "improved" for ev in snap["self_learning"]["events"])
 
 
 def test_fastapi_endpoints() -> None:

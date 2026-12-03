@@ -182,8 +182,8 @@ def build_deck() -> None:
 
     add_kpi(s1, 0.8, 4.75, 2.8, "Token Reduction", f"-{s['token_reduction_pct']}%", f"{s['baseline_total_input_tokens']:,} → {s['memmesh_total_input_tokens']:,} tokens", GREEN)
     add_kpi(s1, 3.85, 4.75, 2.8, "Rule Violations", f"-{s['violation_reduction_pct']}%", f"{s['baseline_violations']} → {s['memmesh_violations']} across 12 tasks", CYAN)
-    add_kpi(s1, 6.9, 4.75, 2.8, "Cross-Agent Recall", f"{s['recall_hit_rate_pct']}%", f"Avg search {s['avg_meko_search_latency_ms']} ms", PURPLE)
-    add_kpi(s1, 9.95, 4.75, 2.6, "Self-Learning Uplift", "+0.825", "0.174 → 0.9997 verified", AMBER)
+    add_kpi(s1, 6.9, 4.75, 2.8, "Cloud Self-Learning", "LOW → HIGH", "0.35 → 0.80 (selflearning_verify)", PURPLE)
+    add_kpi(s1, 9.95, 4.75, 2.6, "AMP Postgres 18", "Provisioned", "memmesh-amp-pg · 0.5 vCPU / 4Gi", AMBER)
 
     # -------- Slide 2: Problem --------
     s2 = prs.slides.add_slide(blank)

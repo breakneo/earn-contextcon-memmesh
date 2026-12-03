@@ -17,23 +17,23 @@ from .pg_ledger import PgLedger
 
 GAP_SCENARIOS = [
     {
-        "event_id": "SL-SWIFT-UETR-01",
-        "query": "What is the SWIFT ISO 20022 pacs.008 UETR tracking format and Nostro reconciliation SLA?",
-        "gap_reason": "coverage_gap: no ADR or memory documents SWIFT ISO 20022 pacs.008 UETR tracking",
+        "event_id": "SL-FEDNOW-SETTLEMENT-01",
+        "query": "What is the US FedNow instant credit transfer retry window and ISO 20022 pacs.002 rejection code handling?",
+        "gap_reason": "coverage_gap: no ADR or memory documents US FedNow pacs.002 rejection handling",
         "authoritative_remediation": (
-            "Authoritative Wire Policy (SWIFT ISO 20022 pacs.008 UETR): Every cross-border SWIFT pacs.008 wire "
-            "MUST generate a lowercase RFC-4122 UUIDv4 UETR header, persist it alongside Nostro reconciliation "
-            "records in Postgres with a 4-hour MT940/camt.053 SLA, and emit swift.wire.dispatched via outbox_events."
+            "Authoritative US FedNow Policy (pacs.002 Rejection & Retry): For US FedNow instant credit transfers, "
+            "do not retry permanent ISO 20022 pacs.002 rejections (AC03, AM04); retry transient network timeouts once "
+            "within 15 seconds using the original Idempotency-Key and record final disposition via outbox_events."
         ),
     },
     {
-        "event_id": "SL-PCI-TOKEN-ROTATION-02",
-        "query": "How often must card vault KEK encryption keys rotate and how are in-flight authorizations handled?",
-        "gap_reason": "coverage_gap: missing PCI-DSS key rotation runbook in project datapack",
+        "event_id": "SL-HSM-KEY-ROTATION-02",
+        "query": "What is the HSM master wrapping key rotation cadence and dual-key grace period for card vault decryption?",
+        "gap_reason": "coverage_gap: missing HSM master wrapping key rotation runbook in project datapack",
         "authoritative_remediation": (
-            "Authoritative Security Policy (PCI-DSS KEK Rotation): Card vault KEK keys rotate every 90 days using "
-            "dual-active envelope decryption (current + previous key_version) for 24 hours so in-flight authorizations "
-            "complete with zero downtime; audit events MUST pass redact_pii() and carry trace_id."
+            "Authoritative Security Policy (HSM Master Key Rotation): Card vault HSM master wrapping keys rotate every "
+            "90 days with a 24-hour dual-key active grace period (current + previous key_version) so in-flight card "
+            "authorizations decrypt with zero downtime; every rotation event logs via redact_pii and trace_id."
         ),
     },
 ]
@@ -92,7 +92,7 @@ def run_self_learning_loop(meko: MekoClient, pg: PgLedger, datapack_id: str) -> 
                 agent_id="memmesh-selflearner",
             )
 
-        time.sleep(0.6)
+        time.sleep(4.5)
 
         after_res = meko.context_search(
             query=sc["query"],
@@ -103,6 +103,31 @@ def run_self_learning_loop(meko: MekoClient, pg: PgLedger, datapack_id: str) -> 
         )
         score_after = _extract_top_score(after_res.data)
         outcome = "improved" if score_after > score_before else "verified_high"
+
+        # 若连 Meko Cloud，调用原生 selflearning_verify 对刚记录的低分检索日志做云端官方重放验证
+        cloud_verify: dict[str, Any] | None = None
+        if cloud_status.get("mode") != "local_fallback":
+            try:
+                qlog = meko.selflearning_query_log(datapack_id=datapack_id, conversation_id=conv_id, band="all")
+                rows = qlog.get("rows") or qlog.get("items") or qlog.get("logs") or []
+                matched_log = next(
+                    (
+                        r for r in rows
+                        if isinstance(r, dict)
+                        and sc["query"][:24].lower() in str(r.get("query") or r.get("prompt") or "").lower()
+                        and (r.get("log_id") or r.get("id"))
+                    ),
+                    None,
+                )
+                if matched_log:
+                    lid = str(matched_log.get("log_id") or matched_log.get("id"))
+                    cloud_verify = meko.selflearning_verify(
+                        datapack_id=datapack_id, conversation_id=conv_id, log_id=lid
+                    )
+                    if isinstance(cloud_verify, dict) and cloud_verify.get("outcome"):
+                        outcome = str(cloud_verify["outcome"])
+            except Exception as exc:
+                cloud_verify = {"note": str(exc)}
 
         pg.record_self_learning(
             event_id=sc["event_id"],
@@ -123,12 +148,14 @@ def run_self_learning_loop(meko: MekoClient, pg: PgLedger, datapack_id: str) -> 
                 "delta": round(score_after - score_before, 4),
                 "memory_id": mem_id,
                 "outcome": outcome,
+                "cloud_verify": cloud_verify,
             }
         )
 
+    final_cloud_status = meko.selflearning_status(datapack_id=datapack_id, conversation_id=conv_id)
     metrics = meko.datapack_metrics(datapack_id=datapack_id, conversation_id=conv_id)
     return {
-        "cloud_selflearning_status": cloud_status,
+        "cloud_selflearning_status": final_cloud_status,
         "events": events,
         "datapack_metrics": metrics,
     }

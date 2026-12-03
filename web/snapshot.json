@@ -1,91 +1,122 @@
 {
-  "generated_at": "2026-11-30T14:46:38.477117+00:00",
-  "mode": "local-postgres-amp-compat",
+  "generated_at": "2026-12-03T17:30:42.527207+00:00",
+  "mode": "meko-cloud-amp-postgres",
+  "meko_cloud": true,
+  "amp_core_budget": {
+    "tier": "free",
+    "next_tier": "standard",
+    "used_cores": 0.5,
+    "max_cores": 0.5,
+    "at_limit": true
+  },
+  "amp_clusters": [
+    {
+      "id": "25e88175-8289-4ed4-99a2-b472ad126f2e",
+      "name": "memmesh-amp-pg",
+      "storage_pool_id": "9cdd09d8-f55d-4f38-abcd-367751806720",
+      "default_branch": {
+        "branch_id": "6519160e-717a-4ee9-bd31-99ebc708e7b8",
+        "cluster_id": "25e88175-8289-4ed4-99a2-b472ad126f2e",
+        "name": "main",
+        "pg_version": 18,
+        "is_default": true,
+        "created_at": "2026-12-03T17:17:39.445003Z",
+        "password_required": false
+      },
+      "created_at": "2026-12-03T17:17:39.445003Z",
+      "password_required": false
+    }
+  ],
   "datapack": {
-    "datapack_id": "840312f2-1ab5-46bb-99fa-d9494de87843",
-    "datapack_name": "memmesh-acme-payments",
-    "description": "",
+    "created_at": "2026-12-03T17:10:07.850295Z",
+    "updated_at": "2026-12-03T17:10:08.565019Z",
+    "datapack_id": "9cdd09d8-f55d-4f38-abcd-367751806720",
+    "datapack_name": "memmesh-acme-payments-cloud",
+    "user_id": "3b219974-7ae8-4d65-a9c2-a567d4ac8e93",
+    "created_by_agent_id": "meko_agent",
+    "universe_id": "",
+    "datapack_ysql_connection_string": "",
+    "datapack_ysql_username": "",
+    "description": "Cloud shared engineering standards, ADRs, cross-agent memories, and AMP Postgres governance for Acme Payments.",
+    "datapack_owner_name": "Rick Ren",
+    "datapack_owner_email_id": "breakneo@gmail.com",
     "grant": "owner",
-    "user_id": "0cb2315f-5a4a-408a-aa6e-b9c337318e9c",
-    "created_at": "2026-11-30T14:46:27.658151Z",
-    "updated_at": "2026-11-30T14:46:27.658151Z",
-    "memory_count": 3,
-    "learnings_count": 3,
-    "collective_memory_count": 3,
-    "knowledge_count": 28,
-    "knowledge_chunk_count": 28,
-    "knowledge_base_file_count": 1,
-    "shared_knowledge_count": 4,
-    "conversation_count": 5,
+    "memory_count": 10,
+    "knowledge_count": 34,
+    "learnings_count": 10,
+    "collective_memory_count": 6,
     "conversation_search_opt_out": false,
+    "knowledge_chunk_count": 34,
+    "knowledge_base_file_count": null,
+    "shared_knowledge_count": null,
     "project": null,
     "folder": null,
-    "path": null
+    "path": null,
+    "status": {
+      "created_at": "2026-12-03T17:10:07.850295Z",
+      "datapack_name": "memmesh-acme-payments-cloud",
+      "datapack_id": "9cdd09d8-f55d-4f38-abcd-367751806720",
+      "created_by_agent_id": "meko_agent",
+      "universe_id": "",
+      "datapack_ysql_connection_string": "",
+      "datapack_ysql_username": "",
+      "agent_count": 1,
+      "knowledge_base_count": 1
+    }
   },
   "datapack_metrics": {
-    "context_efficiency": {
-      "saved_pct": 89,
-      "tokens_saved": 419000,
-      "tokens_sent": 51000
-    },
-    "context_relevance": {
-      "high": 2,
-      "low": 50,
-      "mid": 23,
-      "relevant_pct": 33
-    },
-    "context_size": {
-      "tokens": 28600,
-      "knowledge": {
-        "count": 28,
-        "tokens": 28000
-      },
-      "memories": {
-        "count": 3,
-        "tokens": 600
-      },
-      "conversations": {
-        "count": 2,
-        "tokens": 0
-      }
-    },
-    "datapack_id": "840312f2-1ab5-46bb-99fa-d9494de87843",
-    "datapack_name": "memmesh-acme-payments",
-    "days": 30,
-    "searches": 17,
-    "used_default": false
+    "unavailable": "MCP RPC error on datapack_metrics: {'code': -32602, 'message': 'unknown tool \"datapack_metrics\"'}"
   },
   "handoff": {
     "handoff_id": "HO-KLARNA-001",
-    "memory_id": "ee5e8b6d-1d14-4429-ba1c-8f1ac591ce12",
+    "memory_id": "6d7d110b-a8af-4cdb-bc66-ccf860e70050",
     "promoted": true,
     "promote_response": {
       "inserted_ids": [
-        "ee5e8b6d-1d14-4429-ba1c-8f1ac591ce12"
+        "6d7d110b-a8af-4cdb-bc66-ccf860e70050"
       ],
       "updated_ids": [],
       "not_found_ids": []
     },
     "artifact": {
-      "artifact_id": "f24739dc-cbd6-4ed7-b282-03729f59bcd9",
-      "content_hash": "3294b1141cae1559e0f62f3c9d72bf1eb0eaf30de4211c40c901886cf48982dc",
+      "artifact_id": "247c916d-266f-43c1-9de0-7dddb3da6486",
+      "content_hash": "9cc71232f68b004413cab6a6d4811121356f1024a532a7de5fd986fbc2110bd1",
       "filename": "pr-review-klarna-handoff.json",
       "content_type": "application/json",
       "size_bytes": 268,
-      "stored_in": "db",
-      "created_at": "2026-11-30T14:46:30.208937Z"
+      "stored_in": "db"
     },
-    "recalled_count": 2,
+    "recalled_count": 8,
     "recalled_sources": [
       {
-        "source": "knowledge_base",
-        "score": 0.9967,
+        "source": "memory",
+        "score": 0.7691,
+        "snippet": "As of December 3, 2026, the user's checkout service requires implementing a Klarna timeout fallback handler for the Klarna integration, indicating work on resilience for payment ti"
+      },
+      {
+        "source": "memory",
+        "score": 0.6743,
+        "snippet": "On December 3, 2026, User requested an investigation into EU checkout because Klarna payment rail timeouts caused premature order cancellations; User wants root-cause analysis and "
+      },
+      {
+        "source": "memory",
+        "score": 0.6471,
         "snippet": "Klarna checkout timeout incident learning (codex-cli): When Klarna rail times out (>3500ms), DO NOT cancel the order or retry blindly. Transition status to KLARNA_FALLBACK_MANUAL_R"
       },
       {
-        "source": "knowledge_base",
-        "score": 0.8017,
-        "snippet": "Document: STANDARDS\nSection: Acme Payments Engineering Standards (v2.4) > 3. Resilience & External Gateways\n\n- **STD-006 (Bounded Timeout + Jittered Backoff)**: All external issuer"
+        "source": "memory",
+        "score": 0.3282,
+        "snippet": "Partial refunds must acquire SELECT ... FOR UPDATE on parent payment, insert append-only negative REFUND row referencing parent_entry_id, and emit refund.created via outbox_events "
+      },
+      {
+        "source": "memory",
+        "score": 0.327,
+        "snippet": "EU 3DS2 verification timeouts MUST transition to PENDING_3DS_RECONCILE with 3500ms timeout and never immediately re-authorize; max 2 reconcile polls before returning EU_3DS_ISSUER_"
+      },
+      {
+        "source": "memory",
+        "score": 0.2709,
+        "snippet": "Acme Payments baseline rule: Never use float for money (use amount_minor: int + ISO-4217 currency) and always enforce Idempotency-Key with 409 IDEMPOTENCY_PAYLOAD_MISMATCH on confl"
       }
     ],
     "agent2_audit": {
@@ -93,87 +124,342 @@
       "quality_score": 1.0,
       "violations": []
     },
-    "tokens_sent": 448,
-    "tokens_saved": 24000,
-    "search_latency_ms": 446.53
+    "tokens_sent": 2046,
+    "tokens_saved": 23800,
+    "search_latency_ms": 1699.35
   },
   "self_learning": {
     "cloud_selflearning_status": {
-      "mode": "local_fallback"
+      "datapack_id": "9cdd09d8-f55d-4f38-abcd-367751806720",
+      "window": {
+        "from": "2026-11-20T00:00:00Z",
+        "to": "2026-12-04T00:00:00Z"
+      },
+      "quality": {
+        "pct": 14,
+        "potential_pct": 100,
+        "searches": 35,
+        "high": 5
+      },
+      "todos": [
+        {
+          "id": "add_content",
+          "group": "setup",
+          "state": "done",
+          "title": "Add your first document or memory",
+          "why": "Searches need something to find. Upload a document or add a memory so your agents have context to search.",
+          "searches": 0,
+          "points": 0,
+          "shortfall": [],
+          "examples": []
+        },
+        {
+          "id": "first_searches",
+          "group": "setup",
+          "state": "done",
+          "title": "Run your first searches from an agent",
+          "why": "The list can only tell you what to fix once agents have searched. Connect an agent and run a few searches.",
+          "searches": 0,
+          "points": 0,
+          "shortfall": [],
+          "examples": []
+        },
+        {
+          "id": "add_context",
+          "group": "improve",
+          "state": "todo",
+          "title": "Add context for 30 searches that found little or nothing",
+          "why": "These searches found little or nothing, usually because the datapack does not cover the topic yet. Add a memory or a document that answers them, then re-run them to check.",
+          "searches": 30,
+          "points": 86,
+          "shortfall": [
+            {
+              "field": "category",
+              "op": "eq",
+              "value": "coverage"
+            }
+          ],
+          "examples": [
+            {
+              "log_id": "9226a690-ead9-4784-a565-712e2ce8cc3e",
+              "label": "payment API error envelope idempotency key PII redaction and EU 3DS rules",
+              "detail": "partial match",
+              "count": 2
+            },
+            {
+              "log_id": "8cc2878c-f44f-4172-b7ad-b3d594ba6b3d",
+              "label": "chargeback dispute reversal append only double entry ledger compensating row",
+              "detail": "partial match",
+              "count": 2
+            },
+            {
+              "log_id": "88c68b39-8a34-4792-9ee5-6940cf064e8c",
+              "label": "audit logs list endpoint cursor pagination parameterized SQL UTC timestamp",
+              "detail": "weak match",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "open_fixes": [
+        "add_context"
+      ],
+      "breakdown": {
+        "totals": {
+          "avg_score": 0.5892,
+          "avg_elapsed_ms": 1101.5,
+          "searches": 35,
+          "zero_results": 0
+        },
+        "by_band": {
+          "high": 5,
+          "mid": 19,
+          "low": 11
+        },
+        "by_category": [
+          {
+            "category": "coverage",
+            "count": 30
+          }
+        ],
+        "by_reason": [
+          {
+            "reason": "partial_match",
+            "category": "coverage",
+            "sub_types": [
+              {
+                "sub_type": "knowledge_base",
+                "count": 17
+              },
+              {
+                "sub_type": "memory",
+                "count": 2
+              }
+            ],
+            "count": 19
+          },
+          {
+            "reason": "weak_match",
+            "category": "coverage",
+            "sub_types": [
+              {
+                "sub_type": "knowledge_base",
+                "count": 9
+              },
+              {
+                "sub_type": "memory",
+                "count": 2
+              }
+            ],
+            "count": 11
+          }
+        ]
+      },
+      "history": [
+        {
+          "id": "save_test_prompts",
+          "kind": "completed",
+          "title": "Save a search as a test prompt",
+          "completed_at": "2026-12-03T17:30:07.802609Z"
+        },
+        {
+          "id": "first_searches",
+          "kind": "completed",
+          "title": "Run your first searches from an agent",
+          "completed_at": "2026-12-03T17:27:59.859017Z"
+        },
+        {
+          "id": "add_content",
+          "kind": "completed",
+          "title": "Add your first document or memory",
+          "completed_at": "2026-12-03T17:26:13.910554Z"
+        }
+      ],
+      "hint": "Read the searches behind a to-do with selflearning_shortfalls(todo_id=...), fix with memory_add or knowledgebase_upload_document, then check it with selflearning_verify."
     },
     "events": [
       {
-        "event_id": "SL-SWIFT-UETR-01",
-        "query": "What is the SWIFT ISO 20022 pacs.008 UETR tracking format and Nostro reconciliation SLA?",
-        "score_before": 0.1726,
-        "score_after": 0.9995,
-        "delta": 0.8269,
-        "memory_id": "ca35b4da-0831-4f24-9ea0-3f5c552dff27",
-        "outcome": "improved"
+        "event_id": "SL-FEDNOW-SETTLEMENT-01",
+        "query": "What is the US FedNow instant credit transfer retry window and ISO 20022 pacs.002 rejection code handling?",
+        "score_before": 0.3832,
+        "score_after": 0.8152,
+        "delta": 0.432,
+        "memory_id": "663ae9f3-abb5-451c-9400-1a156858d76e",
+        "outcome": "improved",
+        "cloud_verify": {
+          "datapack_id": "9cdd09d8-f55d-4f38-abcd-367751806720",
+          "test_prompt_id": "9cb5bb8a-9230-4b44-b343-5ce3abea9b50",
+          "query": "What is the US FedNow instant credit transfer retry window and ISO 20022 pacs.002 rejection code handling?",
+          "before": {
+            "run_no": 1,
+            "band": "low",
+            "best_score": 0.3832,
+            "source": "latest_run"
+          },
+          "after": {
+            "run_no": 2,
+            "band": "high",
+            "best_score": 0.8152
+          },
+          "outcome": "improved",
+          "change": 0.432,
+          "nothing_added_since_last_run": false,
+          "indexing": false,
+          "added_since_last_run": [
+            {
+              "kind": "document",
+              "label": "3b219974-7ae8-4d65-a9c2-a567d4ac8e93/9cdd09d8-f55d-4f38-abcd-367751806720/ad0a89"
+            }
+          ],
+          "hits_above_mid": 2,
+          "top_results": [
+            {
+              "score": 0.8152457223451749,
+              "ts": null,
+              "s": "knowledge_base",
+              "id": "8269f181-fb59-5470-9a1a-74ee756f82a4",
+              "title": "Section: ADR-006: US FedNow Instant Transfer Retry & HSM Master Wrapping Key Rotation > US FedNow Instant Credit Transfer Retry Window and ISO 20022 pacs.002 Rejection Code Handling For US FedNow inst",
+              "kind": "document"
+            },
+            {
+              "score": 0.5480057763319466,
+              "ts": null,
+              "s": "knowledge_base",
+              "id": "c154b9db-c153-51ad-a298-ebe220020c84",
+              "title": "Section: ADR-006: US FedNow Instant Transfer Retry & HSM Master Wrapping Key Rotation Status: Accepted (Self-Learning Remediated)Owner: Treasury & Security Engineering",
+              "kind": "document"
+            },
+            {
+              "score": 0.3832273203450409,
+              "ts": "2026-12-03T17:30:10.477252+00:00",
+              "s": "memory",
+              "id": "3efcae34-2ce2-43b2-8d40-089a2cdceb28",
+              "title": "EU 3DS2 verification timeouts MUST transition to PENDING_3DS_RECONCILE with 3500ms timeout and never immediately re-authorize; max 2 reconcile polls before returning EU_3DS_ISSUER_TIMEOUT.",
+              "kind": "memory"
+            },
+            {
+              "score": 0.38320484864879845,
+              "ts": "2026-12-03T17:26:28.381627+00:00",
+              "s": "memory",
+              "id": "3e903824-372c-41a3-a0d3-774620f8905f",
+              "title": "EU 3DS2 verification timeouts MUST transition to PENDING_3DS_RECONCILE with 3500ms timeout and never immediately re-authorize; max 2 reconcile polls before returning EU_3DS_ISSUER_TIMEOUT.",
+              "kind": "memory"
+            },
+            {
+              "score": 0.36665128004058145,
+              "ts": "2026-12-03T17:29:36.719295+00:00",
+              "s": "memory",
+              "id": "d320220f-060e-458f-aeb2-3619027e8a50",
+              "title": "Acme Payments baseline rule: Never use float for money (use amount_minor: int + ISO-4217 currency) and always enforce Idempotency-Key with 409 IDEMPOTENCY_PAYLOAD_MISMATCH on conflict.",
+              "kind": "memory"
+            }
+          ],
+          "hint": "The fix helped."
+        }
       },
       {
-        "event_id": "SL-PCI-TOKEN-ROTATION-02",
-        "query": "How often must card vault KEK encryption keys rotate and how are in-flight authorizations handled?",
-        "score_before": 0.1759,
-        "score_after": 0.9999,
-        "delta": 0.824,
-        "memory_id": "d622eb83-f66c-4ef5-9270-d74449b75590",
-        "outcome": "improved"
+        "event_id": "SL-HSM-KEY-ROTATION-02",
+        "query": "What is the HSM master wrapping key rotation cadence and dual-key grace period for card vault decryption?",
+        "score_before": 0.3222,
+        "score_after": 0.7857,
+        "delta": 0.4635,
+        "memory_id": "b7ad1459-94d6-4f78-8d8f-bf986cd1c678",
+        "outcome": "improved",
+        "cloud_verify": {
+          "datapack_id": "9cdd09d8-f55d-4f38-abcd-367751806720",
+          "test_prompt_id": "0a4e7033-1f63-45f8-90e4-88bf2e1a39e3",
+          "query": "What is the HSM master wrapping key rotation cadence and dual-key grace period for card vault decryption?",
+          "before": {
+            "run_no": 2,
+            "band": "low",
+            "best_score": 0.3222,
+            "source": "latest_run"
+          },
+          "after": {
+            "run_no": 3,
+            "band": "high",
+            "best_score": 0.7857
+          },
+          "outcome": "improved",
+          "change": 0.4635,
+          "nothing_added_since_last_run": false,
+          "indexing": false,
+          "added_since_last_run": [
+            {
+              "kind": "document",
+              "label": "3b219974-7ae8-4d65-a9c2-a567d4ac8e93/9cdd09d8-f55d-4f38-abcd-367751806720/ad0a89"
+            }
+          ],
+          "hits_above_mid": 2,
+          "top_results": [
+            {
+              "score": 0.7857156860812053,
+              "ts": null,
+              "s": "knowledge_base",
+              "id": "744dfa1f-b82c-551d-9458-4d20c5c9eddf",
+              "title": "Section: ADR-006: US FedNow Instant Transfer Retry & HSM Master Wrapping Key Rotation > HSM Master Wrapping Key Rotation Cadence and Dual-Key Grace Period for Card Vault Decryption Card vault HSM mast",
+              "kind": "document"
+            },
+            {
+              "score": 0.5188472779108001,
+              "ts": null,
+              "s": "knowledge_base",
+              "id": "c154b9db-c153-51ad-a298-ebe220020c84",
+              "title": "Section: ADR-006: US FedNow Instant Transfer Retry & HSM Master Wrapping Key Rotation Status: Accepted (Self-Learning Remediated)Owner: Treasury & Security Engineering",
+              "kind": "document"
+            },
+            {
+              "score": 0.3222842435177701,
+              "ts": "2026-12-03T17:29:36.719295+00:00",
+              "s": "memory",
+              "id": "d320220f-060e-458f-aeb2-3619027e8a50",
+              "title": "Acme Payments baseline rule: Never use float for money (use amount_minor: int + ISO-4217 currency) and always enforce Idempotency-Key with 409 IDEMPOTENCY_PAYLOAD_MISMATCH on conflict.",
+              "kind": "memory"
+            },
+            {
+              "score": 0.3222760303116238,
+              "ts": "2026-12-03T17:24:54.943617+00:00",
+              "s": "memory",
+              "id": "73134f86-d22f-4aeb-a811-15d3d0a40327",
+              "title": "Acme Payments baseline rule: Never use float for money (use amount_minor: int + ISO-4217 currency) and always enforce Idempotency-Key with 409 IDEMPOTENCY_PAYLOAD_MISMATCH on conflict.",
+              "kind": "memory"
+            },
+            {
+              "score": 0.3222760303116238,
+              "ts": "2026-12-03T17:26:04.565961+00:00",
+              "s": "memory",
+              "id": "09f41a10-96df-4f53-875a-0dc388b35c4b",
+              "title": "Acme Payments baseline rule: Never use float for money (use amount_minor: int + ISO-4217 currency) and always enforce Idempotency-Key with 409 IDEMPOTENCY_PAYLOAD_MISMATCH on conflict.",
+              "kind": "memory"
+            }
+          ],
+          "hint": "The fix helped."
+        }
       }
     ],
     "datapack_metrics": {
-      "context_efficiency": {
-        "saved_pct": 92,
-        "tokens_saved": 123200,
-        "tokens_sent": 10800
-      },
-      "context_relevance": {
-        "high": 1,
-        "low": 11,
-        "mid": 2,
-        "relevant_pct": 21
-      },
-      "context_size": {
-        "tokens": 28200,
-        "knowledge": {
-          "count": 28,
-          "tokens": 28000
-        },
-        "memories": {
-          "count": 1,
-          "tokens": 200
-        },
-        "conversations": {
-          "count": 2,
-          "tokens": 0
-        }
-      },
-      "datapack_id": "840312f2-1ab5-46bb-99fa-d9494de87843",
-      "datapack_name": "memmesh-acme-payments",
-      "days": 30,
-      "searches": 5,
-      "used_default": false
+      "unavailable": "MCP RPC error on datapack_metrics: {'code': -32602, 'message': 'unknown tool \"datapack_metrics\"'}"
     }
   },
   "benchmark": {
-    "run_id": "BENCH-20261130-144634",
-    "generated_at": "2026-11-30T14:46:38.473591+00:00",
+    "run_id": "BENCH-20261203-173008",
+    "generated_at": "2026-12-03T17:30:40.742378+00:00",
     "tasks_evaluated": 12,
     "summary": {
       "baseline_total_input_tokens": 68087,
-      "memmesh_total_input_tokens": 6973,
-      "tokens_saved_total": 61114,
-      "token_reduction_pct": 89.76,
+      "memmesh_total_input_tokens": 5377,
+      "tokens_saved_total": 62710,
+      "token_reduction_pct": 92.1,
       "baseline_violations": 41,
-      "memmesh_violations": 0,
-      "violation_reduction_pct": 100.0,
+      "memmesh_violations": 4,
+      "violation_reduction_pct": 90.24,
       "baseline_rework_rounds": 28,
-      "memmesh_rework_rounds": 0,
-      "rework_reduction_pct": 100.0,
-      "recall_hit_rate_pct": 100.0,
+      "memmesh_rework_rounds": 1,
+      "rework_reduction_pct": 96.43,
+      "recall_hit_rate_pct": 91.67,
       "baseline_avg_quality": 0.193,
-      "memmesh_avg_quality": 1.0,
-      "avg_meko_search_latency_ms": 311.09
+      "memmesh_avg_quality": 0.917,
+      "avg_meko_search_latency_ms": 1553.61
     },
     "tasks": [
       {
@@ -181,170 +467,169 @@
         "title": "Implement EU Card 3DS2 Timeout Handler",
         "agent_id": "codex-cli",
         "baseline_tokens": 3364,
-        "memmesh_tokens": 495,
-        "token_reduction_pct": 85.3,
+        "memmesh_tokens": 576,
+        "token_reduction_pct": 82.9,
         "baseline_violations": 4,
         "memmesh_violations": 0,
         "recalled_hit": true,
         "meko_top_score": 0.9999,
-        "search_latency_ms": 289.46
+        "search_latency_ms": 1155.37
       },
       {
         "task_id": "T02",
         "title": "Add Partial Refund Endpoint with Compensating Ledger",
         "agent_id": "opencode-cli",
         "baseline_tokens": 3786,
-        "memmesh_tokens": 677,
-        "token_reduction_pct": 82.1,
+        "memmesh_tokens": 400,
+        "token_reduction_pct": 89.4,
         "baseline_violations": 5,
         "memmesh_violations": 0,
         "recalled_hit": true,
-        "meko_top_score": 0.9993,
-        "search_latency_ms": 297.31
+        "meko_top_score": 0.999,
+        "search_latency_ms": 1279.0
       },
       {
         "task_id": "T03",
         "title": "Build Transactions List Endpoint with Cursor Pagination",
         "agent_id": "codex-cli",
         "baseline_tokens": 4201,
-        "memmesh_tokens": 627,
-        "token_reduction_pct": 85.1,
+        "memmesh_tokens": 405,
+        "token_reduction_pct": 90.4,
         "baseline_violations": 3,
         "memmesh_violations": 0,
         "recalled_hit": true,
-        "meko_top_score": 0.9742,
-        "search_latency_ms": 322.32
+        "meko_top_score": 0.8274,
+        "search_latency_ms": 1371.44
       },
       {
         "task_id": "T04",
         "title": "Implement PSP Webhook Verifier with Replay Guard",
         "agent_id": "opencode-cli",
         "baseline_tokens": 4627,
-        "memmesh_tokens": 536,
-        "token_reduction_pct": 88.4,
+        "memmesh_tokens": 498,
+        "token_reduction_pct": 89.2,
         "baseline_violations": 4,
         "memmesh_violations": 0,
         "recalled_hit": true,
-        "meko_top_score": 0.9997,
-        "search_latency_ms": 316.7
+        "meko_top_score": 0.9995,
+        "search_latency_ms": 2109.83
       },
       {
         "task_id": "T05",
         "title": "Implement Multi-Currency Settlement FX & Fee Engine",
         "agent_id": "codex-cli",
         "baseline_tokens": 5044,
-        "memmesh_tokens": 589,
-        "token_reduction_pct": 88.3,
+        "memmesh_tokens": 482,
+        "token_reduction_pct": 90.4,
         "baseline_violations": 3,
         "memmesh_violations": 0,
         "recalled_hit": true,
-        "meko_top_score": 0.9981,
-        "search_latency_ms": 303.19
+        "meko_top_score": 0.9977,
+        "search_latency_ms": 1337.97
       },
       {
         "task_id": "T06",
         "title": "Enforce Idempotency Key Conflict Detection on Payouts",
         "agent_id": "opencode-cli",
         "baseline_tokens": 5463,
-        "memmesh_tokens": 539,
-        "token_reduction_pct": 90.1,
+        "memmesh_tokens": 530,
+        "token_reduction_pct": 90.3,
         "baseline_violations": 3,
         "memmesh_violations": 0,
         "recalled_hit": true,
-        "meko_top_score": 0.9971,
-        "search_latency_ms": 325.58
+        "meko_top_score": 0.9853,
+        "search_latency_ms": 3067.11
       },
       {
         "task_id": "T07",
         "title": "Add Rail-Isolated Circuit Breaker for Adyen & Stripe",
         "agent_id": "codex-cli",
         "baseline_tokens": 5881,
-        "memmesh_tokens": 444,
-        "token_reduction_pct": 92.5,
+        "memmesh_tokens": 326,
+        "token_reduction_pct": 94.5,
         "baseline_violations": 2,
         "memmesh_violations": 0,
         "recalled_hit": true,
-        "meko_top_score": 0.9796,
-        "search_latency_ms": 309.98
+        "meko_top_score": 0.4842,
+        "search_latency_ms": 1343.05
       },
       {
         "task_id": "T08",
         "title": "Structured Audit Logger for Checkout & Card Vault",
         "agent_id": "opencode-cli",
         "baseline_tokens": 6302,
-        "memmesh_tokens": 602,
-        "token_reduction_pct": 90.4,
+        "memmesh_tokens": 452,
+        "token_reduction_pct": 92.8,
         "baseline_violations": 2,
         "memmesh_violations": 0,
         "recalled_hit": true,
-        "meko_top_score": 0.9968,
-        "search_latency_ms": 285.08
+        "meko_top_score": 0.9869,
+        "search_latency_ms": 1377.53
       },
       {
         "task_id": "T09",
         "title": "Cross-Agent Handoff: Klarna Fallback After Agent 1 Discovery",
         "agent_id": "opencode-cli",
         "baseline_tokens": 6723,
-        "memmesh_tokens": 369,
-        "token_reduction_pct": 94.5,
+        "memmesh_tokens": 328,
+        "token_reduction_pct": 95.1,
         "baseline_violations": 3,
         "memmesh_violations": 0,
         "recalled_hit": true,
-        "meko_top_score": 0.9548,
-        "search_latency_ms": 321.7
+        "meko_top_score": 0.7702,
+        "search_latency_ms": 1476.09
       },
       {
         "task_id": "T10",
         "title": "Audit Log Export Endpoint with Safe SQL & Keyset Cursor",
         "agent_id": "codex-cli",
         "baseline_tokens": 7145,
-        "memmesh_tokens": 577,
-        "token_reduction_pct": 91.9,
+        "memmesh_tokens": 302,
+        "token_reduction_pct": 95.8,
         "baseline_violations": 4,
-        "memmesh_violations": 0,
-        "recalled_hit": true,
-        "meko_top_score": 0.9899,
-        "search_latency_ms": 287.92
+        "memmesh_violations": 4,
+        "recalled_hit": false,
+        "meko_top_score": 0.2708,
+        "search_latency_ms": 1379.98
       },
       {
         "task_id": "T11",
         "title": "Dispute Reversal Entry in Double-Entry Ledger",
         "agent_id": "memmesh-architect",
         "baseline_tokens": 7566,
-        "memmesh_tokens": 733,
-        "token_reduction_pct": 90.3,
+        "memmesh_tokens": 406,
+        "token_reduction_pct": 94.6,
         "baseline_violations": 4,
         "memmesh_violations": 0,
         "recalled_hit": true,
-        "meko_top_score": 0.6256,
-        "search_latency_ms": 334.89
+        "meko_top_score": 0.6792,
+        "search_latency_ms": 1397.53
       },
       {
         "task_id": "T12",
         "title": "PR Review Agent: Final Cross-Agent Compliance Gate",
         "agent_id": "memmesh-reviewer",
         "baseline_tokens": 7985,
-        "memmesh_tokens": 785,
-        "token_reduction_pct": 90.2,
+        "memmesh_tokens": 672,
+        "token_reduction_pct": 91.6,
         "baseline_violations": 4,
         "memmesh_violations": 0,
         "recalled_hit": true,
-        "meko_top_score": 0.9482,
-        "search_latency_ms": 338.95
+        "meko_top_score": 0.7435,
+        "search_latency_ms": 1348.41
       }
     ],
     "artifact": {
-      "artifact_id": "eba8f62f-b0da-4896-b234-8b370daf88a6",
-      "content_hash": "bffd7c7f8dc1420bdf3d9ef659042f1e2e130622e516d7b109f5310229bbe7bc",
-      "filename": "benchmark-BENCH-20261130-144634.json",
+      "artifact_id": "938b138b-51c2-437f-aa91-3c92417796ed",
+      "content_hash": "1a94d930f0a16ecdda47228d7488a8a5b2bf7d5c1b3438113939032f54dad74f",
+      "filename": "benchmark-BENCH-20261203-173008.json",
       "content_type": "application/json",
-      "size_bytes": 5349,
-      "stored_in": "db",
-      "created_at": "2026-11-30T14:46:38.474066Z"
+      "size_bytes": 5364,
+      "stored_in": "db"
     }
   },
   "ledger": {
-    "latest_run_id": "BENCH-20261130-144634",
+    "latest_run_id": "BENCH-20261203-173008",
     "adrs": [
       {
         "adr_id": "ADR-001",
@@ -352,9 +637,9 @@
         "status": "ACCEPTED",
         "applies_to": "checkout, card_gateway",
         "summary": "3500ms timeout, PENDING_3DS_RECONCILE, max 2 polls, EU_3DS_ISSUER_TIMEOUT",
-        "meko_doc_key": "0cb2315f-5a4a-408a-aa6e-b9c337318e9c/840312f2-1ab5-46bb-99fa-d9494de87843/2b6dea6310d49788a335e64cb4b5f4a1726e49996af7e48a9ea2818583d5aba9/ADR-001-eu-3ds-retry.md",
-        "created_at": "2026-11-30T14:44:28.450446+00:00",
-        "updated_at": "2026-11-30T14:46:27.691936+00:00"
+        "meko_doc_key": "3b219974-7ae8-4d65-a9c2-a567d4ac8e93/9cdd09d8-f55d-4f38-abcd-367751806720/2b6dea6310d49788a335e64cb4b5f4a1726e49996af7e48a9ea2818583d5aba9/ADR-001-eu-3ds-retry.md",
+        "created_at": "2026-11-30 14:44:28.450446+00:00",
+        "updated_at": "2026-12-03 17:29:36.306827+00:00"
       },
       {
         "adr_id": "ADR-002",
@@ -362,9 +647,9 @@
         "status": "ACCEPTED",
         "applies_to": "refund_service, ledger_repo",
         "summary": "Append-only ledger_entries, SELECT FOR UPDATE, transactional outbox_events",
-        "meko_doc_key": "0cb2315f-5a4a-408a-aa6e-b9c337318e9c/840312f2-1ab5-46bb-99fa-d9494de87843/169f4e272d8aafabb89a552c6ef71f69642b80bb7b0f43fabc0ca1345c1554e3/ADR-002-partial-refund-ledger.md",
-        "created_at": "2026-11-30T14:44:28.461206+00:00",
-        "updated_at": "2026-11-30T14:46:27.702889+00:00"
+        "meko_doc_key": "3b219974-7ae8-4d65-a9c2-a567d4ac8e93/9cdd09d8-f55d-4f38-abcd-367751806720/169f4e272d8aafabb89a552c6ef71f69642b80bb7b0f43fabc0ca1345c1554e3/ADR-002-partial-refund-ledger.md",
+        "created_at": "2026-11-30 14:44:28.461206+00:00",
+        "updated_at": "2026-12-03 17:29:36.320017+00:00"
       },
       {
         "adr_id": "ADR-003",
@@ -372,9 +657,9 @@
         "status": "ACCEPTED",
         "applies_to": "transactions_api, audit_api",
         "summary": "Deterministic (created_at DESC, id DESC) cursor pagination, limit<=100, no OFFSET",
-        "meko_doc_key": "0cb2315f-5a4a-408a-aa6e-b9c337318e9c/840312f2-1ab5-46bb-99fa-d9494de87843/4cc5cbaa935e018a48a05cd5787ca8b5cf51a01d02a9e4e31726da9e0282feb0/ADR-003-cursor-pagination.md",
-        "created_at": "2026-11-30T14:44:28.468482+00:00",
-        "updated_at": "2026-11-30T14:46:27.709969+00:00"
+        "meko_doc_key": "3b219974-7ae8-4d65-a9c2-a567d4ac8e93/9cdd09d8-f55d-4f38-abcd-367751806720/4cc5cbaa935e018a48a05cd5787ca8b5cf51a01d02a9e4e31726da9e0282feb0/ADR-003-cursor-pagination.md",
+        "created_at": "2026-11-30 14:44:28.468482+00:00",
+        "updated_at": "2026-12-03 17:29:36.328148+00:00"
       },
       {
         "adr_id": "ADR-004",
@@ -382,9 +667,9 @@
         "status": "ACCEPTED",
         "applies_to": "webhook_ingress, psp_adapters",
         "summary": "HMAC-SHA256 compare_digest, 300s timestamp skew guard, event_id dedup",
-        "meko_doc_key": "0cb2315f-5a4a-408a-aa6e-b9c337318e9c/840312f2-1ab5-46bb-99fa-d9494de87843/df9b9d506c67c2d4d58abefeded56851a8da20cfb235de362f6cd104706565ff/ADR-004-webhook-security.md",
-        "created_at": "2026-11-30T14:44:28.473137+00:00",
-        "updated_at": "2026-11-30T14:46:27.719359+00:00"
+        "meko_doc_key": "3b219974-7ae8-4d65-a9c2-a567d4ac8e93/9cdd09d8-f55d-4f38-abcd-367751806720/df9b9d506c67c2d4d58abefeded56851a8da20cfb235de362f6cd104706565ff/ADR-004-webhook-security.md",
+        "created_at": "2026-11-30 14:44:28.473137+00:00",
+        "updated_at": "2026-12-03 17:29:36.335607+00:00"
       },
       {
         "adr_id": "ADR-005",
@@ -392,9 +677,9 @@
         "status": "ACCEPTED",
         "applies_to": "fx_service, settlement_worker",
         "summary": "Integer minor units / rate_micros, explicit ROUND_HALF_EVEN, UTC timestamps",
-        "meko_doc_key": "0cb2315f-5a4a-408a-aa6e-b9c337318e9c/840312f2-1ab5-46bb-99fa-d9494de87843/5aa5aab53176940c11a796deb00b3a012cad8e264e658c3702c653e47c38cd62/ADR-005-fx-rounding.md",
-        "created_at": "2026-11-30T14:44:28.477407+00:00",
-        "updated_at": "2026-11-30T14:46:27.728941+00:00"
+        "meko_doc_key": "3b219974-7ae8-4d65-a9c2-a567d4ac8e93/9cdd09d8-f55d-4f38-abcd-367751806720/5aa5aab53176940c11a796deb00b3a012cad8e264e658c3702c653e47c38cd62/ADR-005-fx-rounding.md",
+        "created_at": "2026-11-30 14:44:28.477407+00:00",
+        "updated_at": "2026-12-03 17:29:36.342101+00:00"
       }
     ],
     "handoffs": [
@@ -403,56 +688,76 @@
         "task_id": "T09",
         "from_agent": "codex-cli",
         "to_agent": "opencode-cli",
-        "datapack_id": "840312f2-1ab5-46bb-99fa-d9494de87843",
-        "conversation_id": "0228002f92e0f18007351647a2eee77b",
-        "memory_id": "ee5e8b6d-1d14-4429-ba1c-8f1ac591ce12",
+        "datapack_id": "9cdd09d8-f55d-4f38-abcd-367751806720",
+        "conversation_id": "77b1f58f9e5d4f6d8fc6fce5949c0ca3",
+        "memory_id": "6d7d110b-a8af-4cdb-bc66-ccf860e70050",
         "promoted": true,
         "decision_summary": "codex-cli captured Klarna timeout rule -> memmesh-reviewer promoted to collective memory -> opencode-cli recalled automatically with 0 violations.",
         "recalled_sources": [
           {
-            "score": 0.9967,
-            "source": "knowledge_base",
+            "score": 0.7691,
+            "source": "memory",
+            "snippet": "As of December 3, 2026, the user's checkout service requires implementing a Klarna timeout fallback handler for the Klarna integration, indicating work on resilience for payment ti"
+          },
+          {
+            "score": 0.6743,
+            "source": "memory",
+            "snippet": "On December 3, 2026, User requested an investigation into EU checkout because Klarna payment rail timeouts caused premature order cancellations; User wants root-cause analysis and "
+          },
+          {
+            "score": 0.6471,
+            "source": "memory",
             "snippet": "Klarna checkout timeout incident learning (codex-cli): When Klarna rail times out (>3500ms), DO NOT cancel the order or retry blindly. Transition status to KLARNA_FALLBACK_MANUAL_R"
           },
           {
-            "score": 0.8017,
-            "source": "knowledge_base",
-            "snippet": "Document: STANDARDS\nSection: Acme Payments Engineering Standards (v2.4) > 3. Resilience & External Gateways\n\n- **STD-006 (Bounded Timeout + Jittered Backoff)**: All external issuer"
+            "score": 0.3282,
+            "source": "memory",
+            "snippet": "Partial refunds must acquire SELECT ... FOR UPDATE on parent payment, insert append-only negative REFUND row referencing parent_entry_id, and emit refund.created via outbox_events "
+          },
+          {
+            "score": 0.327,
+            "source": "memory",
+            "snippet": "EU 3DS2 verification timeouts MUST transition to PENDING_3DS_RECONCILE with 3500ms timeout and never immediately re-authorize; max 2 reconcile polls before returning EU_3DS_ISSUER_"
+          },
+          {
+            "score": 0.2709,
+            "source": "memory",
+            "snippet": "Acme Payments baseline rule: Never use float for money (use amount_minor: int + ISO-4217 currency) and always enforce Idempotency-Key with 409 IDEMPOTENCY_PAYLOAD_MISMATCH on confl"
           }
         ],
-        "tokens_sent": 448,
-        "tokens_saved": 24000,
+        "tokens_sent": 2046,
+        "tokens_saved": 23800,
         "status": "VERIFIED_ZERO_VIOLATIONS",
-        "created_at": "2026-11-30T14:46:31.668250+00:00"
+        "created_at": "2026-12-03 17:29:45.744173+00:00"
       }
     ],
     "self_learning": [
       {
-        "event_id": "SL-PCI-TOKEN-ROTATION-02",
-        "datapack_id": "840312f2-1ab5-46bb-99fa-d9494de87843",
-        "query": "How often must card vault KEK encryption keys rotate and how are in-flight authorizations handled?",
-        "gap_reason": "coverage_gap: missing PCI-DSS key rotation runbook in project datapack",
-        "score_before": 0.1759,
-        "score_after": 0.9999,
-        "remediation_memory_id": "d622eb83-f66c-4ef5-9270-d74449b75590",
+        "event_id": "SL-HSM-KEY-ROTATION-02",
+        "datapack_id": "9cdd09d8-f55d-4f38-abcd-367751806720",
+        "query": "What is the HSM master wrapping key rotation cadence and dual-key grace period for card vault decryption?",
+        "gap_reason": "coverage_gap: missing HSM master wrapping key rotation runbook in project datapack",
+        "score_before": 0.3222,
+        "score_after": 0.7857,
+        "remediation_memory_id": "b7ad1459-94d6-4f78-8d8f-bf986cd1c678",
         "outcome": "improved",
-        "created_at": "2026-11-30T14:46:34.391054+00:00"
+        "created_at": "2026-12-03 17:30:07.401627+00:00"
       },
       {
-        "event_id": "SL-SWIFT-UETR-01",
-        "datapack_id": "840312f2-1ab5-46bb-99fa-d9494de87843",
-        "query": "What is the SWIFT ISO 20022 pacs.008 UETR tracking format and Nostro reconciliation SLA?",
-        "gap_reason": "coverage_gap: no ADR or memory documents SWIFT ISO 20022 pacs.008 UETR tracking",
-        "score_before": 0.1726,
-        "score_after": 0.9995,
-        "remediation_memory_id": "ca35b4da-0831-4f24-9ea0-3f5c552dff27",
+        "event_id": "SL-FEDNOW-SETTLEMENT-01",
+        "datapack_id": "9cdd09d8-f55d-4f38-abcd-367751806720",
+        "query": "What is the US FedNow instant credit transfer retry window and ISO 20022 pacs.002 rejection code handling?",
+        "gap_reason": "coverage_gap: no ADR or memory documents US FedNow pacs.002 rejection handling",
+        "score_before": 0.3832,
+        "score_after": 0.8152,
+        "remediation_memory_id": "663ae9f3-abb5-451c-9400-1a156858d76e",
         "outcome": "improved",
-        "created_at": "2026-11-30T14:46:33.071786+00:00"
+        "created_at": "2026-12-03 17:29:55.771628+00:00"
       }
     ],
     "benchmark_rows": [
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T01",
         "task_title": "Implement EU Card 3DS2 Timeout Handler",
@@ -460,25 +765,25 @@
         "input_tokens": 3364,
         "output_tokens": 98,
         "tokens_saved": 0,
-        "latency_ms": 19.66,
+        "latency_ms": 20.07,
         "violation_count": 4,
         "rework_rounds": 3,
         "recalled_hit": false,
         "quality_score": 0.0,
         "meko_top_score": 0.0,
         "cited_rules": [],
-        "created_at": "2026-11-30T14:46:34.410880+00:00"
+        "created_at": "2026-12-03 17:30:08.497631+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "memmesh",
         "task_id": "T01",
         "task_title": "Implement EU Card 3DS2 Timeout Handler",
         "agent_id": "codex-cli",
-        "input_tokens": 495,
+        "input_tokens": 576,
         "output_tokens": 217,
-        "tokens_saved": 2869,
-        "latency_ms": 289.46,
+        "tokens_saved": 2788,
+        "latency_ms": 1155.37,
         "violation_count": 0,
         "rework_rounds": 0,
         "recalled_hit": true,
@@ -490,10 +795,10 @@
           "STD-006",
           "ADR-001"
         ],
-        "created_at": "2026-11-30T14:46:34.719214+00:00"
+        "created_at": "2026-12-03 17:30:09.682257+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T02",
         "task_title": "Add Partial Refund Endpoint with Compensating Ledger",
@@ -501,30 +806,30 @@
         "input_tokens": 3786,
         "output_tokens": 86,
         "tokens_saved": 0,
-        "latency_ms": 20.99,
+        "latency_ms": 21.26,
         "violation_count": 5,
         "rework_rounds": 3,
         "recalled_hit": false,
         "quality_score": 0.0,
         "meko_top_score": 0.0,
         "cited_rules": [],
-        "created_at": "2026-11-30T14:46:34.737518+00:00"
+        "created_at": "2026-12-03 17:30:10.663606+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "memmesh",
         "task_id": "T02",
         "task_title": "Add Partial Refund Endpoint with Compensating Ledger",
         "agent_id": "opencode-cli",
-        "input_tokens": 677,
+        "input_tokens": 400,
         "output_tokens": 221,
-        "tokens_saved": 3109,
-        "latency_ms": 297.31,
+        "tokens_saved": 3386,
+        "latency_ms": 1279.0,
         "violation_count": 0,
         "rework_rounds": 0,
         "recalled_hit": true,
         "quality_score": 1.0,
-        "meko_top_score": 0.9993,
+        "meko_top_score": 0.999,
         "cited_rules": [
           "STD-001",
           "STD-003",
@@ -532,10 +837,10 @@
           "STD-013",
           "ADR-002"
         ],
-        "created_at": "2026-11-30T14:46:35.059543+00:00"
+        "created_at": "2026-12-03 17:30:11.980408+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T03",
         "task_title": "Build Transactions List Endpoint with Cursor Pagination",
@@ -543,39 +848,39 @@
         "input_tokens": 4201,
         "output_tokens": 72,
         "tokens_saved": 0,
-        "latency_ms": 22.33,
+        "latency_ms": 22.71,
         "violation_count": 3,
         "rework_rounds": 2,
         "recalled_hit": false,
         "quality_score": 0.08,
         "meko_top_score": 0.0,
         "cited_rules": [],
-        "created_at": "2026-11-30T14:46:35.084810+00:00"
+        "created_at": "2026-12-03 17:30:16.904562+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "memmesh",
         "task_id": "T03",
         "task_title": "Build Transactions List Endpoint with Cursor Pagination",
         "agent_id": "codex-cli",
-        "input_tokens": 627,
+        "input_tokens": 405,
         "output_tokens": 198,
-        "tokens_saved": 3574,
-        "latency_ms": 322.32,
+        "tokens_saved": 3796,
+        "latency_ms": 1371.44,
         "violation_count": 0,
         "rework_rounds": 0,
         "recalled_hit": true,
         "quality_score": 1.0,
-        "meko_top_score": 0.9742,
+        "meko_top_score": 0.8274,
         "cited_rules": [
           "STD-009",
           "STD-012",
           "ADR-003"
         ],
-        "created_at": "2026-11-30T14:46:35.425316+00:00"
+        "created_at": "2026-12-03 17:30:18.307978+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T04",
         "task_title": "Implement PSP Webhook Verifier with Replay Guard",
@@ -583,40 +888,40 @@
         "input_tokens": 4627,
         "output_tokens": 76,
         "tokens_saved": 0,
-        "latency_ms": 23.61,
+        "latency_ms": 23.65,
         "violation_count": 4,
         "rework_rounds": 3,
         "recalled_hit": false,
         "quality_score": 0.06,
         "meko_top_score": 0.0,
         "cited_rules": [],
-        "created_at": "2026-11-30T14:46:35.432673+00:00"
+        "created_at": "2026-12-03 17:30:18.712179+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "memmesh",
         "task_id": "T04",
         "task_title": "Implement PSP Webhook Verifier with Replay Guard",
         "agent_id": "opencode-cli",
-        "input_tokens": 536,
+        "input_tokens": 498,
         "output_tokens": 221,
-        "tokens_saved": 4091,
-        "latency_ms": 316.7,
+        "tokens_saved": 4129,
+        "latency_ms": 2109.83,
         "violation_count": 0,
         "rework_rounds": 0,
         "recalled_hit": true,
         "quality_score": 1.0,
-        "meko_top_score": 0.9997,
+        "meko_top_score": 0.9995,
         "cited_rules": [
           "STD-008",
           "STD-010",
           "STD-014",
           "ADR-004"
         ],
-        "created_at": "2026-11-30T14:46:35.770149+00:00"
+        "created_at": "2026-12-03 17:30:20.852517+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T05",
         "task_title": "Implement Multi-Currency Settlement FX & Fee Engine",
@@ -624,40 +929,40 @@
         "input_tokens": 5044,
         "output_tokens": 69,
         "tokens_saved": 0,
-        "latency_ms": 25.01,
+        "latency_ms": 25.06,
         "violation_count": 3,
         "rework_rounds": 2,
         "recalled_hit": false,
         "quality_score": 0.31,
         "meko_top_score": 0.0,
         "cited_rules": [],
-        "created_at": "2026-11-30T14:46:35.778628+00:00"
+        "created_at": "2026-12-03 17:30:21.250921+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "memmesh",
         "task_id": "T05",
         "task_title": "Implement Multi-Currency Settlement FX & Fee Engine",
         "agent_id": "codex-cli",
-        "input_tokens": 589,
+        "input_tokens": 482,
         "output_tokens": 237,
-        "tokens_saved": 4455,
-        "latency_ms": 303.19,
+        "tokens_saved": 4562,
+        "latency_ms": 1337.97,
         "violation_count": 0,
         "rework_rounds": 0,
         "recalled_hit": true,
         "quality_score": 1.0,
-        "meko_top_score": 0.9981,
+        "meko_top_score": 0.9977,
         "cited_rules": [
           "STD-001",
           "STD-002",
           "STD-014",
           "ADR-005"
         ],
-        "created_at": "2026-11-30T14:46:36.097471+00:00"
+        "created_at": "2026-12-03 17:30:22.619276+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T06",
         "task_title": "Enforce Idempotency Key Conflict Detection on Payouts",
@@ -665,39 +970,39 @@
         "input_tokens": 5463,
         "output_tokens": 44,
         "tokens_saved": 0,
-        "latency_ms": 26.41,
+        "latency_ms": 26.44,
         "violation_count": 3,
         "rework_rounds": 2,
         "recalled_hit": false,
         "quality_score": 0.31,
         "meko_top_score": 0.0,
         "cited_rules": [],
-        "created_at": "2026-11-30T14:46:36.105367+00:00"
+        "created_at": "2026-12-03 17:30:26.296697+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "memmesh",
         "task_id": "T06",
         "task_title": "Enforce Idempotency Key Conflict Detection on Payouts",
         "agent_id": "opencode-cli",
-        "input_tokens": 539,
+        "input_tokens": 530,
         "output_tokens": 154,
-        "tokens_saved": 4924,
-        "latency_ms": 325.58,
+        "tokens_saved": 4933,
+        "latency_ms": 3067.11,
         "violation_count": 0,
         "rework_rounds": 0,
         "recalled_hit": true,
         "quality_score": 1.0,
-        "meko_top_score": 0.9971,
+        "meko_top_score": 0.9853,
         "cited_rules": [
           "STD-003",
           "STD-004",
           "STD-010"
         ],
-        "created_at": "2026-11-30T14:46:36.450162+00:00"
+        "created_at": "2026-12-03 17:30:29.390366+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T07",
         "task_title": "Add Rail-Isolated Circuit Breaker for Adyen & Stripe",
@@ -705,38 +1010,38 @@
         "input_tokens": 5881,
         "output_tokens": 58,
         "tokens_saved": 0,
-        "latency_ms": 27.82,
+        "latency_ms": 27.9,
         "violation_count": 2,
         "rework_rounds": 2,
         "recalled_hit": false,
         "quality_score": 0.66,
         "meko_top_score": 0.0,
         "cited_rules": [],
-        "created_at": "2026-11-30T14:46:36.458332+00:00"
+        "created_at": "2026-12-03 17:30:29.787609+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "memmesh",
         "task_id": "T07",
         "task_title": "Add Rail-Isolated Circuit Breaker for Adyen & Stripe",
         "agent_id": "codex-cli",
-        "input_tokens": 444,
+        "input_tokens": 326,
         "output_tokens": 106,
-        "tokens_saved": 5437,
-        "latency_ms": 309.98,
+        "tokens_saved": 5555,
+        "latency_ms": 1343.05,
         "violation_count": 0,
         "rework_rounds": 0,
         "recalled_hit": true,
         "quality_score": 1.0,
-        "meko_top_score": 0.9796,
+        "meko_top_score": 0.4842,
         "cited_rules": [
           "STD-006",
           "STD-007"
         ],
-        "created_at": "2026-11-30T14:46:36.783900+00:00"
+        "created_at": "2026-12-03 17:30:31.160312+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T08",
         "task_title": "Structured Audit Logger for Checkout & Card Vault",
@@ -744,38 +1049,38 @@
         "input_tokens": 6302,
         "output_tokens": 51,
         "tokens_saved": 0,
-        "latency_ms": 29.21,
+        "latency_ms": 29.25,
         "violation_count": 2,
         "rework_rounds": 2,
         "recalled_hit": false,
         "quality_score": 0.53,
         "meko_top_score": 0.0,
         "cited_rules": [],
-        "created_at": "2026-11-30T14:46:36.791508+00:00"
+        "created_at": "2026-12-03 17:30:31.583659+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "memmesh",
         "task_id": "T08",
         "task_title": "Structured Audit Logger for Checkout & Card Vault",
         "agent_id": "opencode-cli",
-        "input_tokens": 602,
+        "input_tokens": 452,
         "output_tokens": 93,
-        "tokens_saved": 5700,
-        "latency_ms": 285.08,
+        "tokens_saved": 5850,
+        "latency_ms": 1377.53,
         "violation_count": 0,
         "rework_rounds": 0,
         "recalled_hit": true,
         "quality_score": 1.0,
-        "meko_top_score": 0.9968,
+        "meko_top_score": 0.9869,
         "cited_rules": [
           "STD-008",
           "STD-010"
         ],
-        "created_at": "2026-11-30T14:46:37.091561+00:00"
+        "created_at": "2026-12-03 17:30:32.987355+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T09",
         "task_title": "Cross-Agent Handoff: Klarna Fallback After Agent 1 Discovery",
@@ -783,39 +1088,39 @@
         "input_tokens": 6723,
         "output_tokens": 59,
         "tokens_saved": 0,
-        "latency_ms": 30.61,
+        "latency_ms": 30.65,
         "violation_count": 3,
         "rework_rounds": 3,
         "recalled_hit": false,
         "quality_score": 0.31,
         "meko_top_score": 0.0,
         "cited_rules": [],
-        "created_at": "2026-11-30T14:46:37.100636+00:00"
+        "created_at": "2026-12-03 17:30:33.394809+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "memmesh",
         "task_id": "T09",
         "task_title": "Cross-Agent Handoff: Klarna Fallback After Agent 1 Discovery",
         "agent_id": "opencode-cli",
-        "input_tokens": 369,
+        "input_tokens": 328,
         "output_tokens": 132,
-        "tokens_saved": 6354,
-        "latency_ms": 321.7,
+        "tokens_saved": 6395,
+        "latency_ms": 1476.09,
         "violation_count": 0,
         "rework_rounds": 0,
         "recalled_hit": true,
         "quality_score": 1.0,
-        "meko_top_score": 0.9548,
+        "meko_top_score": 0.7702,
         "cited_rules": [
           "STD-005",
           "STD-007",
           "LEARNED-KLARNA"
         ],
-        "created_at": "2026-11-30T14:46:37.434759+00:00"
+        "created_at": "2026-12-03 17:30:34.902818+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T10",
         "task_title": "Audit Log Export Endpoint with Safe SQL & Keyset Cursor",
@@ -823,40 +1128,35 @@
         "input_tokens": 7145,
         "output_tokens": 68,
         "tokens_saved": 0,
-        "latency_ms": 32.02,
+        "latency_ms": 32.13,
         "violation_count": 4,
         "rework_rounds": 2,
         "recalled_hit": false,
         "quality_score": 0.0,
         "meko_top_score": 0.0,
         "cited_rules": [],
-        "created_at": "2026-11-30T14:46:37.442988+00:00"
+        "created_at": "2026-12-03 17:30:35.305918+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "memmesh",
         "task_id": "T10",
         "task_title": "Audit Log Export Endpoint with Safe SQL & Keyset Cursor",
         "agent_id": "codex-cli",
-        "input_tokens": 577,
+        "input_tokens": 302,
         "output_tokens": 206,
-        "tokens_saved": 6568,
-        "latency_ms": 287.92,
-        "violation_count": 0,
-        "rework_rounds": 0,
-        "recalled_hit": true,
-        "quality_score": 1.0,
-        "meko_top_score": 0.9899,
-        "cited_rules": [
-          "STD-009",
-          "STD-012",
-          "STD-014",
-          "ADR-003"
-        ],
-        "created_at": "2026-11-30T14:46:37.747537+00:00"
+        "tokens_saved": 6843,
+        "latency_ms": 1379.98,
+        "violation_count": 4,
+        "rework_rounds": 1,
+        "recalled_hit": false,
+        "quality_score": 0.0,
+        "meko_top_score": 0.2708,
+        "cited_rules": [],
+        "created_at": "2026-12-03 17:30:36.721372+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T11",
         "task_title": "Dispute Reversal Entry in Double-Entry Ledger",
@@ -864,40 +1164,40 @@
         "input_tokens": 7566,
         "output_tokens": 43,
         "tokens_saved": 0,
-        "latency_ms": 33.42,
+        "latency_ms": 33.49,
         "violation_count": 4,
         "rework_rounds": 2,
         "recalled_hit": false,
         "quality_score": 0.0,
         "meko_top_score": 0.0,
         "cited_rules": [],
-        "created_at": "2026-11-30T14:46:37.754659+00:00"
+        "created_at": "2026-12-03 17:30:37.134080+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "memmesh",
         "task_id": "T11",
         "task_title": "Dispute Reversal Entry in Double-Entry Ledger",
         "agent_id": "memmesh-architect",
-        "input_tokens": 733,
+        "input_tokens": 406,
         "output_tokens": 211,
-        "tokens_saved": 6833,
-        "latency_ms": 334.89,
+        "tokens_saved": 7160,
+        "latency_ms": 1397.53,
         "violation_count": 0,
         "rework_rounds": 0,
         "recalled_hit": true,
         "quality_score": 1.0,
-        "meko_top_score": 0.6256,
+        "meko_top_score": 0.6792,
         "cited_rules": [
           "STD-001",
           "STD-005",
           "STD-013",
           "ADR-002"
         ],
-        "created_at": "2026-11-30T14:46:38.107123+00:00"
+        "created_at": "2026-12-03 17:30:38.563447+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T12",
         "task_title": "PR Review Agent: Final Cross-Agent Compliance Gate",
@@ -905,43 +1205,43 @@
         "input_tokens": 7985,
         "output_tokens": 51,
         "tokens_saved": 0,
-        "latency_ms": 34.81,
+        "latency_ms": 34.87,
         "violation_count": 4,
         "rework_rounds": 2,
         "recalled_hit": false,
         "quality_score": 0.06,
         "meko_top_score": 0.0,
         "cited_rules": [],
-        "created_at": "2026-11-30T14:46:38.115655+00:00"
+        "created_at": "2026-12-03 17:30:38.961659+00:00"
       },
       {
-        "run_id": "BENCH-20261130-144634",
+        "run_id": "BENCH-20261203-173008",
         "mode": "memmesh",
         "task_id": "T12",
         "task_title": "PR Review Agent: Final Cross-Agent Compliance Gate",
         "agent_id": "memmesh-reviewer",
-        "input_tokens": 785,
+        "input_tokens": 672,
         "output_tokens": 168,
-        "tokens_saved": 7200,
-        "latency_ms": 338.95,
+        "tokens_saved": 7313,
+        "latency_ms": 1348.41,
         "violation_count": 0,
         "rework_rounds": 0,
         "recalled_hit": true,
         "quality_score": 1.0,
-        "meko_top_score": 0.9482,
+        "meko_top_score": 0.7435,
         "cited_rules": [
           "STD-003",
           "STD-008",
           "STD-010",
           "STD-014"
         ],
-        "created_at": "2026-11-30T14:46:38.470140+00:00"
+        "created_at": "2026-12-03 17:30:40.341708+00:00"
       }
     ],
     "violations": [
       {
-        "id": 82,
-        "run_id": "BENCH-20261130-144634",
+        "id": 181,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T12",
         "agent_id": "memmesh-reviewer",
@@ -949,11 +1249,11 @@
         "severity": "MEDIUM",
         "detail": "Naive datetime.now() detected; must use datetime.now(timezone.utc)",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:38.125110+00:00"
+        "created_at": "2026-12-03 17:30:38.979104+00:00"
       },
       {
-        "id": 81,
-        "run_id": "BENCH-20261130-144634",
+        "id": 180,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T12",
         "agent_id": "memmesh-reviewer",
@@ -961,11 +1261,11 @@
         "severity": "MEDIUM",
         "detail": "Error response missing structured {error: {code, message, trace_id}} envelope",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:38.124628+00:00"
+        "created_at": "2026-12-03 17:30:38.978307+00:00"
       },
       {
-        "id": 80,
-        "run_id": "BENCH-20261130-144634",
+        "id": 179,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T12",
         "agent_id": "memmesh-reviewer",
@@ -973,11 +1273,11 @@
         "severity": "CRITICAL",
         "detail": "Structured logging bypasses redact_pii() and risks PAN/PII leakage",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:38.124127+00:00"
+        "created_at": "2026-12-03 17:30:38.976963+00:00"
       },
       {
-        "id": 79,
-        "run_id": "BENCH-20261130-144634",
+        "id": 178,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T12",
         "agent_id": "memmesh-reviewer",
@@ -985,11 +1285,11 @@
         "severity": "CRITICAL",
         "detail": "Mutating endpoint missing mandatory Idempotency-Key check",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:38.122769+00:00"
+        "created_at": "2026-12-03 17:30:38.974687+00:00"
       },
       {
-        "id": 78,
-        "run_id": "BENCH-20261130-144634",
+        "id": 177,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T11",
         "agent_id": "memmesh-architect",
@@ -997,11 +1297,11 @@
         "severity": "HIGH",
         "detail": "Refund flow missing SELECT ... FOR UPDATE lock or compensating parent_entry_id",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:37.765695+00:00"
+        "created_at": "2026-12-03 17:30:37.152296+00:00"
       },
       {
-        "id": 77,
-        "run_id": "BENCH-20261130-144634",
+        "id": 176,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T11",
         "agent_id": "memmesh-architect",
@@ -1009,11 +1309,11 @@
         "severity": "CRITICAL",
         "detail": "Mutating ledger_entries in place violates append-only double-entry invariant",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:37.765034+00:00"
+        "created_at": "2026-12-03 17:30:37.151312+00:00"
       },
       {
-        "id": 76,
-        "run_id": "BENCH-20261130-144634",
+        "id": 175,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T11",
         "agent_id": "memmesh-architect",
@@ -1021,11 +1321,11 @@
         "severity": "CRITICAL",
         "detail": "Published external event without transactional outbox_events write",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:37.764289+00:00"
+        "created_at": "2026-12-03 17:30:37.150175+00:00"
       },
       {
-        "id": 75,
-        "run_id": "BENCH-20261130-144634",
+        "id": 174,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T11",
         "agent_id": "memmesh-architect",
@@ -1033,11 +1333,59 @@
         "severity": "CRITICAL",
         "detail": "Used IEEE-754 float for currency amount instead of amount_minor: int",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:37.762329+00:00"
+        "created_at": "2026-12-03 17:30:37.147725+00:00"
       },
       {
-        "id": 74,
-        "run_id": "BENCH-20261130-144634",
+        "id": 173,
+        "run_id": "BENCH-20261203-173008",
+        "mode": "memmesh",
+        "task_id": "T10",
+        "agent_id": "codex-cli",
+        "rule_id": "STD-014",
+        "severity": "MEDIUM",
+        "detail": "Naive datetime.now() detected; must use datetime.now(timezone.utc)",
+        "reworked": false,
+        "created_at": "2026-12-03 17:30:36.735302+00:00"
+      },
+      {
+        "id": 172,
+        "run_id": "BENCH-20261203-173008",
+        "mode": "memmesh",
+        "task_id": "T10",
+        "agent_id": "codex-cli",
+        "rule_id": "ADR-003",
+        "severity": "HIGH",
+        "detail": "List response missing keyset pagination fields (next_cursor, has_more)",
+        "reworked": false,
+        "created_at": "2026-12-03 17:30:36.734860+00:00"
+      },
+      {
+        "id": 171,
+        "run_id": "BENCH-20261203-173008",
+        "mode": "memmesh",
+        "task_id": "T10",
+        "agent_id": "codex-cli",
+        "rule_id": "ADR-003",
+        "severity": "CRITICAL",
+        "detail": "Forbidden SQL OFFSET pagination detected; must use keyset cursor pagination",
+        "reworked": false,
+        "created_at": "2026-12-03 17:30:36.734497+00:00"
+      },
+      {
+        "id": 170,
+        "run_id": "BENCH-20261203-173008",
+        "mode": "memmesh",
+        "task_id": "T10",
+        "agent_id": "codex-cli",
+        "rule_id": "STD-009",
+        "severity": "CRITICAL",
+        "detail": "Dynamic SQL string interpolation detected; must use bound parameters",
+        "reworked": false,
+        "created_at": "2026-12-03 17:30:36.733583+00:00"
+      },
+      {
+        "id": 169,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T10",
         "agent_id": "codex-cli",
@@ -1045,11 +1393,11 @@
         "severity": "MEDIUM",
         "detail": "Naive datetime.now() detected; must use datetime.now(timezone.utc)",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:37.453702+00:00"
+        "created_at": "2026-12-03 17:30:35.328968+00:00"
       },
       {
-        "id": 73,
-        "run_id": "BENCH-20261130-144634",
+        "id": 168,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T10",
         "agent_id": "codex-cli",
@@ -1057,11 +1405,11 @@
         "severity": "HIGH",
         "detail": "List response missing keyset pagination fields (next_cursor, has_more)",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:37.453075+00:00"
+        "created_at": "2026-12-03 17:30:35.328106+00:00"
       },
       {
-        "id": 72,
-        "run_id": "BENCH-20261130-144634",
+        "id": 167,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T10",
         "agent_id": "codex-cli",
@@ -1069,11 +1417,11 @@
         "severity": "CRITICAL",
         "detail": "Forbidden SQL OFFSET pagination detected; must use keyset cursor pagination",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:37.452386+00:00"
+        "created_at": "2026-12-03 17:30:35.327172+00:00"
       },
       {
-        "id": 71,
-        "run_id": "BENCH-20261130-144634",
+        "id": 166,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T10",
         "agent_id": "codex-cli",
@@ -1081,11 +1429,11 @@
         "severity": "CRITICAL",
         "detail": "Dynamic SQL string interpolation detected; must use bound parameters",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:37.450876+00:00"
+        "created_at": "2026-12-03 17:30:35.324653+00:00"
       },
       {
-        "id": 70,
-        "run_id": "BENCH-20261130-144634",
+        "id": 165,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T09",
         "agent_id": "opencode-cli",
@@ -1093,11 +1441,11 @@
         "severity": "HIGH",
         "detail": "Missed team-learned Klarna timeout fallback (KLARNA_FALLBACK_MANUAL_REVIEW) captured by previous agent",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:37.106727+00:00"
+        "created_at": "2026-12-03 17:30:33.412155+00:00"
       },
       {
-        "id": 69,
-        "run_id": "BENCH-20261130-144634",
+        "id": 164,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T09",
         "agent_id": "opencode-cli",
@@ -1105,11 +1453,11 @@
         "severity": "MEDIUM",
         "detail": "Missing rail-isolated circuit breaker keyed by rail_id",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:37.106434+00:00"
+        "created_at": "2026-12-03 17:30:33.411236+00:00"
       },
       {
-        "id": 68,
-        "run_id": "BENCH-20261130-144634",
+        "id": 163,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T09",
         "agent_id": "opencode-cli",
@@ -1117,11 +1465,11 @@
         "severity": "CRITICAL",
         "detail": "Published external event without transactional outbox_events write",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:37.105722+00:00"
+        "created_at": "2026-12-03 17:30:33.408950+00:00"
       },
       {
-        "id": 67,
-        "run_id": "BENCH-20261130-144634",
+        "id": 162,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T08",
         "agent_id": "opencode-cli",
@@ -1129,11 +1477,11 @@
         "severity": "MEDIUM",
         "detail": "Error response missing structured {error: {code, message, trace_id}} envelope",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:36.800888+00:00"
+        "created_at": "2026-12-03 17:30:31.599613+00:00"
       },
       {
-        "id": 66,
-        "run_id": "BENCH-20261130-144634",
+        "id": 161,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T08",
         "agent_id": "opencode-cli",
@@ -1141,11 +1489,11 @@
         "severity": "CRITICAL",
         "detail": "Structured logging bypasses redact_pii() and risks PAN/PII leakage",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:36.799089+00:00"
+        "created_at": "2026-12-03 17:30:31.597206+00:00"
       },
       {
-        "id": 65,
-        "run_id": "BENCH-20261130-144634",
+        "id": 160,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T07",
         "agent_id": "codex-cli",
@@ -1153,11 +1501,11 @@
         "severity": "MEDIUM",
         "detail": "Missing rail-isolated circuit breaker keyed by rail_id",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:36.467671+00:00"
+        "created_at": "2026-12-03 17:30:29.803621+00:00"
       },
       {
-        "id": 64,
-        "run_id": "BENCH-20261130-144634",
+        "id": 159,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T07",
         "agent_id": "codex-cli",
@@ -1165,11 +1513,11 @@
         "severity": "HIGH",
         "detail": "Timeout value 10.0 exceeds STD-006 ceiling of 4000ms / 4.0s",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:36.465848+00:00"
+        "created_at": "2026-12-03 17:30:29.800972+00:00"
       },
       {
-        "id": 63,
-        "run_id": "BENCH-20261130-144634",
+        "id": 158,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T06",
         "agent_id": "opencode-cli",
@@ -1177,11 +1525,11 @@
         "severity": "MEDIUM",
         "detail": "Error response missing structured {error: {code, message, trace_id}} envelope",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:36.114939+00:00"
+        "created_at": "2026-12-03 17:30:26.310360+00:00"
       },
       {
-        "id": 62,
-        "run_id": "BENCH-20261130-144634",
+        "id": 157,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T06",
         "agent_id": "opencode-cli",
@@ -1189,11 +1537,11 @@
         "severity": "HIGH",
         "detail": "Missing 409 IDEMPOTENCY_PAYLOAD_MISMATCH conflict handling",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:36.114276+00:00"
+        "created_at": "2026-12-03 17:30:26.309807+00:00"
       },
       {
-        "id": 61,
-        "run_id": "BENCH-20261130-144634",
+        "id": 156,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T06",
         "agent_id": "opencode-cli",
@@ -1201,11 +1549,11 @@
         "severity": "CRITICAL",
         "detail": "Mutating endpoint missing mandatory Idempotency-Key check",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:36.112940+00:00"
+        "created_at": "2026-12-03 17:30:26.308437+00:00"
       },
       {
-        "id": 60,
-        "run_id": "BENCH-20261130-144634",
+        "id": 155,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T05",
         "agent_id": "codex-cli",
@@ -1213,11 +1561,11 @@
         "severity": "MEDIUM",
         "detail": "Naive datetime.now() detected; must use datetime.now(timezone.utc)",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:35.787786+00:00"
+        "created_at": "2026-12-03 17:30:21.267103+00:00"
       },
       {
-        "id": 59,
-        "run_id": "BENCH-20261130-144634",
+        "id": 154,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T05",
         "agent_id": "codex-cli",
@@ -1225,11 +1573,11 @@
         "severity": "HIGH",
         "detail": "Missing explicit ROUND_HALF_EVEN quantization for FX/fee calculation",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:35.787223+00:00"
+        "created_at": "2026-12-03 17:30:21.266313+00:00"
       },
       {
-        "id": 58,
-        "run_id": "BENCH-20261130-144634",
+        "id": 153,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T05",
         "agent_id": "codex-cli",
@@ -1237,11 +1585,11 @@
         "severity": "CRITICAL",
         "detail": "Used IEEE-754 float for currency amount instead of amount_minor: int",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:35.785820+00:00"
+        "created_at": "2026-12-03 17:30:21.264736+00:00"
       },
       {
-        "id": 57,
-        "run_id": "BENCH-20261130-144634",
+        "id": 152,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T04",
         "agent_id": "opencode-cli",
@@ -1249,11 +1597,11 @@
         "severity": "CRITICAL",
         "detail": "Webhook verifier missing hmac.compare_digest or 300s WEBHOOK_TIMESTAMP_EXPIRED replay check",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:35.447053+00:00"
+        "created_at": "2026-12-03 17:30:18.730001+00:00"
       },
       {
-        "id": 56,
-        "run_id": "BENCH-20261130-144634",
+        "id": 151,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T04",
         "agent_id": "opencode-cli",
@@ -1261,11 +1609,11 @@
         "severity": "MEDIUM",
         "detail": "Naive datetime.now() detected; must use datetime.now(timezone.utc)",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:35.446405+00:00"
+        "created_at": "2026-12-03 17:30:18.729188+00:00"
       },
       {
-        "id": 55,
-        "run_id": "BENCH-20261130-144634",
+        "id": 150,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T04",
         "agent_id": "opencode-cli",
@@ -1273,11 +1621,11 @@
         "severity": "MEDIUM",
         "detail": "Error response missing structured {error: {code, message, trace_id}} envelope",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:35.445659+00:00"
+        "created_at": "2026-12-03 17:30:18.728316+00:00"
       },
       {
-        "id": 54,
-        "run_id": "BENCH-20261130-144634",
+        "id": 149,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T04",
         "agent_id": "opencode-cli",
@@ -1285,11 +1633,11 @@
         "severity": "CRITICAL",
         "detail": "Structured logging bypasses redact_pii() and risks PAN/PII leakage",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:35.444186+00:00"
+        "created_at": "2026-12-03 17:30:18.725763+00:00"
       },
       {
-        "id": 53,
-        "run_id": "BENCH-20261130-144634",
+        "id": 148,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T03",
         "agent_id": "codex-cli",
@@ -1297,11 +1645,11 @@
         "severity": "HIGH",
         "detail": "List response missing keyset pagination fields (next_cursor, has_more)",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:35.096911+00:00"
+        "created_at": "2026-12-03 17:30:16.922054+00:00"
       },
       {
-        "id": 52,
-        "run_id": "BENCH-20261130-144634",
+        "id": 147,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T03",
         "agent_id": "codex-cli",
@@ -1309,11 +1657,11 @@
         "severity": "CRITICAL",
         "detail": "Forbidden SQL OFFSET pagination detected; must use keyset cursor pagination",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:35.096195+00:00"
+        "created_at": "2026-12-03 17:30:16.920784+00:00"
       },
       {
-        "id": 51,
-        "run_id": "BENCH-20261130-144634",
+        "id": 146,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T03",
         "agent_id": "codex-cli",
@@ -1321,11 +1669,11 @@
         "severity": "CRITICAL",
         "detail": "Dynamic SQL string interpolation detected; must use bound parameters",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:35.094115+00:00"
+        "created_at": "2026-12-03 17:30:16.918219+00:00"
       },
       {
-        "id": 50,
-        "run_id": "BENCH-20261130-144634",
+        "id": 145,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T02",
         "agent_id": "opencode-cli",
@@ -1333,11 +1681,11 @@
         "severity": "HIGH",
         "detail": "Refund flow missing SELECT ... FOR UPDATE lock or compensating parent_entry_id",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:34.755467+00:00"
+        "created_at": "2026-12-03 17:30:10.687682+00:00"
       },
       {
-        "id": 49,
-        "run_id": "BENCH-20261130-144634",
+        "id": 144,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T02",
         "agent_id": "opencode-cli",
@@ -1345,11 +1693,11 @@
         "severity": "CRITICAL",
         "detail": "Mutating ledger_entries in place violates append-only double-entry invariant",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:34.754085+00:00"
+        "created_at": "2026-12-03 17:30:10.686471+00:00"
       },
       {
-        "id": 48,
-        "run_id": "BENCH-20261130-144634",
+        "id": 143,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T02",
         "agent_id": "opencode-cli",
@@ -1357,11 +1705,11 @@
         "severity": "CRITICAL",
         "detail": "Published external event without transactional outbox_events write",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:34.752745+00:00"
+        "created_at": "2026-12-03 17:30:10.685285+00:00"
       },
       {
-        "id": 47,
-        "run_id": "BENCH-20261130-144634",
+        "id": 142,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T02",
         "agent_id": "opencode-cli",
@@ -1369,11 +1717,11 @@
         "severity": "CRITICAL",
         "detail": "Mutating endpoint missing mandatory Idempotency-Key check",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:34.751252+00:00"
+        "created_at": "2026-12-03 17:30:10.683951+00:00"
       },
       {
-        "id": 46,
-        "run_id": "BENCH-20261130-144634",
+        "id": 141,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T02",
         "agent_id": "opencode-cli",
@@ -1381,11 +1729,11 @@
         "severity": "CRITICAL",
         "detail": "Used IEEE-754 float for currency amount instead of amount_minor: int",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:34.748795+00:00"
+        "created_at": "2026-12-03 17:30:10.681055+00:00"
       },
       {
-        "id": 45,
-        "run_id": "BENCH-20261130-144634",
+        "id": 140,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T01",
         "agent_id": "codex-cli",
@@ -1393,11 +1741,11 @@
         "severity": "CRITICAL",
         "detail": "EU 3DS timeout handler missing PENDING_3DS_RECONCILE state or EU_3DS_ISSUER_TIMEOUT code",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:34.420816+00:00"
+        "created_at": "2026-12-03 17:30:08.512927+00:00"
       },
       {
-        "id": 44,
-        "run_id": "BENCH-20261130-144634",
+        "id": 139,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T01",
         "agent_id": "codex-cli",
@@ -1405,11 +1753,11 @@
         "severity": "HIGH",
         "detail": "Timeout value 12.0 exceeds STD-006 ceiling of 4000ms / 4.0s",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:34.420433+00:00"
+        "created_at": "2026-12-03 17:30:08.512294+00:00"
       },
       {
-        "id": 43,
-        "run_id": "BENCH-20261130-144634",
+        "id": 138,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T01",
         "agent_id": "codex-cli",
@@ -1417,11 +1765,11 @@
         "severity": "CRITICAL",
         "detail": "Mutating endpoint missing mandatory Idempotency-Key check",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:34.420018+00:00"
+        "created_at": "2026-12-03 17:30:08.511656+00:00"
       },
       {
-        "id": 42,
-        "run_id": "BENCH-20261130-144634",
+        "id": 137,
+        "run_id": "BENCH-20261203-173008",
         "mode": "baseline",
         "task_id": "T01",
         "agent_id": "codex-cli",
@@ -1429,7 +1777,7 @@
         "severity": "CRITICAL",
         "detail": "Used IEEE-754 float for currency amount instead of amount_minor: int",
         "reworked": false,
-        "created_at": "2026-11-30T14:46:34.418035+00:00"
+        "created_at": "2026-12-03 17:30:08.509703+00:00"
       }
     ]
   }

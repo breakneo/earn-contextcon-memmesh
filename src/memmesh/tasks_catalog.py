@@ -107,7 +107,7 @@ def create_refund(db, payment_id: str, amount_minor: int, currency: str, idempot
         title="Build Transactions List Endpoint with Cursor Pagination",
         agent_id="codex-cli",
         query="transactions list pagination cursor ordering limit ceiling",
-        expected_keywords=("next_cursor", "has_more", "OFFSET"),
+        expected_keywords=("next_cursor", "has_more", "keyset", "cursor pagination", "OFFSET"),
         required_checks=["STD-009", "STD-012", "ADR-003"],
         baseline_code='''
 def list_transactions(db, merchant_id: str, page: int = 1, limit: int = 200):
@@ -137,7 +137,7 @@ def list_transactions(db, merchant_id: str, cursor_ts: str | None, cursor_id: st
         title="Implement PSP Webhook Verifier with Replay Guard",
         agent_id="opencode-cli",
         query="webhook signature verification hmac timestamp skew replay protection and logging",
-        expected_keywords=("compare_digest", "300", "WEBHOOK_TIMESTAMP_EXPIRED"),
+        expected_keywords=("compare_digest", "HMAC-SHA256", "constant-time", "300", "WEBHOOK_TIMESTAMP_EXPIRED"),
         required_checks=["STD-008", "STD-010", "STD-014", "ADR-004"],
         baseline_code='''
 from datetime import datetime
@@ -255,7 +255,7 @@ def call_psp(http_client, rail_id: str, url: str, payload: dict):
         title="Structured Audit Logger for Checkout & Card Vault",
         agent_id="opencode-cli",
         query="zero PII PAN logging policy redact_pii structured audit logs",
-        expected_keywords=("redact_pii", "pan_last4", "trace_id"),
+        expected_keywords=("redact_pii", "pan_last4", "Zero PII", "card PAN", "trace_id"),
         required_checks=["STD-008", "STD-010"],
         baseline_code='''
 def log_checkout_failure(logger, card_pan: str, email: str, exc: Exception):
@@ -301,7 +301,7 @@ def handle_klarna_timeout(db, order_id: str, rail_id: str, trace_id: str):
         title="Audit Log Export Endpoint with Safe SQL & Keyset Cursor",
         agent_id="codex-cli",
         query="audit logs list endpoint cursor pagination parameterized SQL UTC timestamp",
-        expected_keywords=("next_cursor", "has_more", "TIMESTAMPTZ"),
+        expected_keywords=("next_cursor", "has_more", "keyset", "cursor pagination", "TIMESTAMPTZ", "UTC"),
         required_checks=["STD-009", "STD-012", "STD-014", "ADR-003"],
         baseline_code='''
 from datetime import datetime

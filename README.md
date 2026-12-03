@@ -16,18 +16,19 @@ Engineering teams now run multiple coding agents side-by-side (**Codex CLI**, **
 
 ---
 
-## Verified Benchmark Results (Local Meko `1.20261126.1` + Postgres 16.15)
+## Verified Benchmark Results (Meko Cloud + AMP Serverless Postgres 18 & Local Meko)
 
-Measured across **12 consecutive ADLC tasks** on the Acme Payments Ledger benchmark (`BENCH-20261130-144634`, audited deterministically against 15 engineering standards `STD-001`–`STD-015` + 5 ADRs `ADR-001`–`ADR-005` + cross-agent learned rule `LEARNED-KLARNA`):
+Measured across **12 consecutive ADLC tasks** on the Acme Payments Ledger benchmark (audited deterministically against 15 engineering standards `STD-001`–`STD-015` + 5 ADRs `ADR-001`–`ADR-005` + cross-agent learned rule `LEARNED-KLARNA`):
 
-| Metric | Baseline (No Shared Memory / Full Prompt Stuffing) | MemMesh (Meko + Postgres) | Measured Improvement |
+| Metric | Baseline (No Shared Memory) | MemMesh on **Meko Cloud** (`BENCH-20261203-173008`) | MemMesh on **Local Meko** (`BENCH-20261130-144634`) |
 | :--- | :---: | :---: | :---: |
-| **Total Input Tokens (12 tasks)** | 68,087 | **6,973** | **-89.76%** (61,114 saved) |
-| **Rule & ADR Violations** | 41 | **0** | **-100.0%** |
-| **Rework Rounds** | 28 | **0** | **-100.0%** |
-| **Avg Compliance Quality Score** | 0.193 | **1.000** | **+0.807** |
-| **Cross-Agent Recall Hit Rate** | 0.0% | **100.0%** | Avg search **311.09 ms** |
-| **Self-Learning Gap Remediation** | `0.1726` / `0.1759` | **`0.9995` / `0.9999`** | **`+0.8269` / `+0.8240`** |
+| **Total Input Tokens (12 tasks)** | 68,087 | **5,377 (`-92.10%`)** | **6,973 (`-89.76%`)** |
+| **Rule & ADR Violations** | 41 | **4 (`-90.24%`)** | **0 (`-100.0%`)** |
+| **Rework Rounds** | 28 | **1 (`-96.43%`)** | **0 (`-100.0%`)** |
+| **Avg Compliance Quality Score** | 0.193 | **0.917 (`+0.724`)** | **1.000 (`+0.807`)** |
+| **Cross-Agent Recall Hit Rate** | 0.0% | **91.67%** (11/12 tasks) | **100.0%** (12/12 tasks) |
+| **Cloud `selflearning_verify`** | `low` (`0.3832` / `0.3222`) | **`high` (`0.8152` / `0.7857`, `improved`)** | `0.17` → `0.999+` (`improved`) |
+| **AMP Serverless Postgres** | N/A | **Provisioned PG 18 (`memmesh-amp-pg`, `500m / 4Gi`)** | Local Postgres 16.15 (AMP-compat) |
 
 ---
 

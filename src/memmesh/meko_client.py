@@ -162,17 +162,29 @@ class MekoClient:
                 return row
         created = self.call_tool(
             "datapack_create",
-            {"name": name, "description": description, "conversation_id": conversation_id},
+            {"name": name, "conversation_id": conversation_id},
         )
         data = created.data
         if isinstance(data, dict) and "id" not in data and "datapack_id" in data:
             data["id"] = data["datapack_id"]
+        if description and isinstance(data, dict) and data.get("id"):
+            try:
+                self.call_tool(
+                    "datapack_update",
+                    {
+                        "datapack_id": data["id"],
+                        "conversation_id": conversation_id,
+                        "description": description,
+                    },
+                )
+            except MekoError:
+                pass
         return data
 
     def describe_datapack(self, datapack_id: str, conversation_id: str) -> dict[str, Any]:
         return self.call_tool(
             "datapack_describe",
-            {"datapack_id": datapack_id, "conversation_id": conversation_id},
+            {"datapack_id": datapack_id, "conversation_id": conversation_id, "include_status": True},
         ).data
 
     def datapack_metrics(self, datapack_id: str, conversation_id: str, days: int = 30) -> dict[str, Any]:
@@ -208,17 +220,17 @@ class MekoClient:
         agent_id: str,
         plan: str | None = None,
     ) -> dict[str, Any]:
-        """记录完整 Agent 对话轮次与推理链（Decision Trace 核心）。"""
+        """记录完整 Agent 对话轮次与推理链（Decision Trace 核心，严格兼容 Cloud Pydantic Schema）。"""
         args: dict[str, Any] = {
             "conversation_id": conversation_id,
             "datapack_id": datapack_id,
             "agent_id": agent_id,
-            "user_input": user_input,
-            "agent_output": agent_output,
+            "input": user_input,
+            "output": agent_output,
             "reasoning": reasoning,
         }
         if plan:
-            args["plan"] = plan
+            args["plan"] = plan if isinstance(plan, list) else [plan]
         return self.call_tool("conversation_add_message", args).data
 
     # -------- 3. Knowledge Base 原语 --------
@@ -263,6 +275,26 @@ class MekoClient:
             files={"file": (file_path.name, raw, "text/markdown")},
         )
         upload_resp.raise_for_status()
+
+        # 轮询云端 KB 索引状态直至 ready（最多等 25s）
+        doc_key = init_res.get("key") or init_res.get("document_key")
+        if doc_key and "knowledgebase_document_status" in tools:
+            import time
+
+            for _ in range(12):
+                st = self.call_tool(
+                    "knowledgebase_document_status",
+                    {
+                        "document_key": doc_key,
+                        "datapack_id": datapack_id,
+                        "conversation_id": conversation_id,
+                    },
+                ).data
+                status_val = str(st.get("status") or st.get("state") or "").lower()
+                if status_val in ("indexed", "ready", "completed", "done", "failed", "error"):
+                    init_res["status"] = status_val
+                    break
+                time.sleep(2.0)
         return init_res
 
     # -------- 4. Memory & Collective Promotion 原语 --------
@@ -275,15 +307,15 @@ class MekoClient:
         agent_id: str,
         metadata: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """写入一条高价值工程决策或踩坑记忆。"""
+        """写入一条高价值工程决策或踩坑记忆（严格兼容 Cloud `text` 必填参数）。"""
         args: dict[str, Any] = {
-            "messages": [{"role": "assistant", "content": text}],
+            "text": text,
             "datapack_id": datapack_id,
             "conversation_id": conversation_id,
             "agent_id": agent_id,
         }
         if metadata:
-            args["metadata"] = metadata
+            args["metadata"] = json.dumps(metadata) if isinstance(metadata, dict) else str(metadata)
         return self.call_tool("memory_add", args).data
 
     def promote_memory(
@@ -385,6 +417,28 @@ class MekoClient:
             {"datapack_id": datapack_id, "conversation_id": conversation_id},
         ).data
 
+    def selflearning_query_log(
+        self, datapack_id: str, conversation_id: str, band: str = "all", page: int = 1
+    ) -> dict[str, Any]:
+        tools = set(self.list_tools())
+        if "selflearning_query_log" not in tools:
+            return {"mode": "local_fallback", "items": []}
+        return self.call_tool(
+            "selflearning_query_log",
+            {"datapack_id": datapack_id, "conversation_id": conversation_id, "band": band, "page": page},
+        ).data
+
+    def selflearning_verify(
+        self, datapack_id: str, conversation_id: str, log_id: str
+    ) -> dict[str, Any]:
+        tools = set(self.list_tools())
+        if "selflearning_verify" not in tools:
+            return {"mode": "local_fallback"}
+        return self.call_tool(
+            "selflearning_verify",
+            {"datapack_id": datapack_id, "conversation_id": conversation_id, "log_id": log_id},
+        ).data
+
     def amp_core_budget(self, conversation_id: str | None = None) -> dict[str, Any]:
         tools = set(self.list_tools())
         if "amp_core_budget" not in tools:
@@ -392,6 +446,9 @@ class MekoClient:
         args: dict[str, Any] = {}
         if conversation_id:
             args["conversation_id"] = conversation_id
+        else:
+            conv = self.create_conversation(title="MemMesh AMP Budget Check", agent_id="memmesh-infra")
+            args["conversation_id"] = conv.get("id") or conv.get("conversation_id") or ""
         return self.call_tool("amp_core_budget", args).data
 
     @staticmethod

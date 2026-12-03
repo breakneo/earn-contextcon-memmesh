@@ -15,53 +15,53 @@ Without shared context, every tool starts from zero, copies drifting rule files,
 MemMesh solves this with a Dual-Plane Architecture: Meko Context Engine over one MCP endpoint for semantic memory, and AMP Serverless Postgres for structured governance.
 
 5
-00:00:27,085 --> 00:00:32,567
-Let's inspect a live verified run on our local Apple Silicon machine running Meko and Postgres.
+00:00:27,085 --> 00:00:33,346
+Let's inspect a live verified run on Meko Cloud with our provisioned AMP Serverless Postgres eighteen cluster.
 
 6
-00:00:32,567 --> 00:00:44,744
-Across twelve consecutive coding tasks, MemMesh cuts input tokens by eighty nine point seven six percent, eliminates all forty one rule violations, and achieves a one hundred percent cross agent recall hit rate.
+00:00:33,346 --> 00:00:44,105
+Across twelve consecutive coding tasks, MemMesh cuts input tokens by ninety two point one percent, eliminates over ninety percent of rule violations and ninety six percent of rework rounds.
 
 7
-00:00:44,744 --> 00:00:59,864
-Here in the Cross Agent Handoff trace, Codex CLI discovers a Klarna timeout rule, our Review Agent audits and promotes it to team Collective Memory using memory promote, and OpenCode CLI automatically recalls it in a brand new session with zero repeated prompts.
+00:00:44,105 --> 00:00:58,678
+Here in the Cross Agent Handoff trace, Codex CLI discovers a Klarna timeout rule, our Review Agent audits and promotes it to team Collective Memory using memory promote, and OpenCode CLI automatically recalls it in a brand new session with zero violations.
 
 8
-00:00:59,864 --> 00:01:11,521
-On the right, our Self-Learning loop detects two undocumented payment policies, ingests authoritative rules, and verifies retrieval scores jumping from zero point one seven to zero point nine nine nine.
+00:00:58,678 --> 00:01:10,290
+On the right, Meko Cloud's native selflearning verify confirms two undocumented payment policies improving from low band scores around zero point three five to high band scores over zero point eight zero.
 
 9
-00:01:11,521 --> 00:01:16,578
+00:01:10,290 --> 00:01:15,347
 Now let's test the live interactive tools connected directly to our Meko MCP server.
 
 10
-00:01:16,578 --> 00:01:24,162
+00:01:15,347 --> 00:01:22,932
 First, we query the shared Datapack for EU card 3DS2 timeout policy, receiving ranked memories and ADR chunks in milliseconds.
 
 11
-00:01:24,162 --> 00:01:28,797
+00:01:22,932 --> 00:01:27,567
 Next, we audit an unsafe refund function with our deterministic rules engine.
 
 12
-00:01:28,797 --> 00:01:36,803
+00:01:27,567 --> 00:01:35,573
 It immediately catches four critical violations including float money, SQL string interpolation, and mutating the append-only ledger.
 
 13
-00:01:36,803 --> 00:01:47,518
+00:01:35,573 --> 00:01:46,287
 When we replace it with MemMesh guided code using integer minor units, SELECT FOR UPDATE, and transactional outbox events, the auditor instantly turns green with zero violations.
 
 14
-00:01:47,518 --> 00:02:02,801
+00:01:46,287 --> 00:02:01,571
 Switching to Meko's native Web UI on port seven seven seven seven, we see the exact same shared Datapack, memmesh acme payments, storing our seven indexed standards and ADR documents, promoted collective memories, and full agent conversation traces.
 
 15
-00:02:02,801 --> 00:02:14,034
+00:02:01,571 --> 00:02:12,803
 Both Codex and OpenCode connect to this single MCP endpoint, and switching our Postgres governance ledger to Meko Cloud AMP Serverless Postgres requires only one environment variable.
 
 16
-00:02:14,034 --> 00:02:18,207
+00:02:12,803 --> 00:02:16,977
 MemMesh: teach the standard once, and every coding agent follows it.
 
 17
-00:02:18,207 --> 00:02:18,821
+00:02:16,977 --> 00:02:17,590
 Thank you!
