@@ -7,6 +7,7 @@
 > **Teach the standard once. Every coding agent follows it.**
 > Built for **HackerEarth × YugabyteDB — ContextCon: Remember Everything** (Challenge 01: *One Memory, Every Coding Agent*).
 > **Live Interactive Control Plane Demo**: https://breakneo.github.io/earn-contextcon-memmesh/
+> **Demo Video (2m 26s, 1080p)**: https://youtu.be/mFBb_UqHEQo
 
 Engineering teams now run multiple coding agents side-by-side (**Codex CLI**, **OpenCode**, **Claude Code**, **Cursor**, **Kiro**). Each tool starts from zero every session, static rule files drift, and a production pitfall solved by Agent A is blindly repeated by Agent B an hour later.
 
